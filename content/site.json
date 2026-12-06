@@ -1,0 +1,132 @@
+{
+  "_hinweis": "Zentrale Inhalts- und Konfigurationsdatei. Kontaktdaten, Leistungen, Navigation, Formularoptionen und Bilder werden nur hier gepflegt. Nach Änderungen: npm run build (bzw. dev-Server lädt automatisch neu).",
+
+  "site": {
+    "name": "Dreck Weg",
+    "tagline": "Reinigungsservice Wien",
+    "url": "https://dreckweg.at",
+    "_url_hinweis": "Domain noch nicht bestätigt – vor Veröffentlichung prüfen.",
+    "published": false,
+    "_published_hinweis": "Solange false: Suchmaschinen werden per noindex/robots.txt ausgeschlossen. Erst auf true setzen, wenn Domain, Impressum, Datenschutz usw. geklärt sind.",
+    "lang": "de-AT",
+    "title": "Dreck Weg – Reinigungsservice Wien | Wohnung, Büro, Baureinigung, Fenster",
+    "description": "Reinigungsservice in Wien: Wohnungs- und Hausreinigung, Büroreinigung, Reinigung nach Renovierung, Bauschutt-Abtransport sowie Fenster- und Fassadenreinigung. Kostenlos und unverbindlich anfragen.",
+    "claim": "Sauberkeit, die man spürt.",
+    "claimAlt": "Sauber. Einfach. Dreck Weg.",
+    "heroText": "Gründliche Reinigung für Wohnungen, Häuser, Büros, Baustellen, Fenster und Fassaden – individuell geplant und unkompliziert angefragt."
+  },
+
+  "contact": {
+    "_hinweis": "Vorläufige Kontaktdaten – können hier jederzeit ausgetauscht werden.",
+    "phone": "+43 676 7486841",
+    "whatsapp": "+43 676 7486841",
+    "whatsappMessage": "Hallo Dreck Weg, ich möchte eine Reinigung anfragen.",
+    "email": "dreckweg.wien@gmail.com",
+    "address": {
+      "street": "Diepoldplatz 12/15",
+      "zip": "1170",
+      "city": "Wien",
+      "country": "AT"
+    },
+    "hours": "08:00–19:00 Uhr",
+    "days": null,
+    "_days_hinweis": "Wochentage noch nicht bestätigt. Sobald bekannt, z. B. \"Montag bis Freitag\" eintragen.",
+    "serviceArea": "Wien"
+  },
+
+  "social": [],
+  "_social_hinweis": "Noch keine Profile vorhanden. Später z. B. { \"label\": \"Instagram\", \"url\": \"https://instagram.com/…\" } eintragen – dann erscheinen die Links automatisch im Footer.",
+
+  "nav": [
+    { "label": "Leistungen", "href": "#leistungen" },
+    { "label": "So funktioniert’s", "href": "#ablauf" },
+    { "label": "Warum Dreck Weg?", "href": "#warum" },
+    { "label": "Bewertungen", "href": "#bewertungen" },
+    { "label": "Kontakt", "href": "#anfrage" }
+  ],
+
+  "trust": [
+    { "icon": "pin", "title": "In Wien für Sie da", "text": "Ihr Reinigungsservice direkt aus Wien." },
+    { "icon": "tag", "title": "Individuelles Angebot", "text": "Passend zu Fläche, Zustand und Aufwand." },
+    { "icon": "shield", "title": "Sorgfältige Ausführung", "text": "Gründlich, pünktlich und respektvoll in Ihren Räumen." }
+  ],
+
+  "services": [
+    {
+      "id": "wohnung",
+      "icon": "home",
+      "title": "Wohnungs- & Hausreinigung",
+      "text": "Gründliche Reinigung von Wohnungen und Häusern – der Umfang wird individuell mit Ihnen vereinbart.",
+      "image": null
+    },
+    {
+      "id": "buero",
+      "icon": "briefcase",
+      "title": "Büro- & Geschäftsreinigung",
+      "text": "Für Büros, Geschäftslokale, Eingangsbereiche, Stiegenhäuser und gemeinschaftlich genutzte Flächen.",
+      "image": null
+    },
+    {
+      "id": "bau",
+      "icon": "layers",
+      "title": "Reinigung nach Bau & Renovierung",
+      "text": "Entfernung von Staub, Schmutz und Rückständen nach Renovierung, Sanierung, Umbau oder Bauarbeiten.",
+      "image": null
+    },
+    {
+      "id": "bauschutt",
+      "icon": "truck",
+      "title": "Bauschutt-Abtransport",
+      "text": "Abtransport und Entsorgung von Bauschutt und Rückständen – Art und Umfang klären wir vorab individuell.",
+      "image": null
+    },
+    {
+      "id": "fenster",
+      "icon": "sparkle",
+      "title": "Fenster- & Fassadenreinigung",
+      "text": "Fenster, Glasflächen, Schaufenster und ausgewählte Fassadenflächen – Zugänglichkeit prüfen wir vorab.",
+      "image": null
+    }
+  ],
+  "_services_image_hinweis": "image: null zeigt eine gestaltete Bildfläche ohne Foto. Für ein Foto z. B. { \"src\": \"/assets/images/wohnung.webp\", \"width\": 800, \"height\": 600, \"alt\": \"Helles, aufgeräumtes Wohnzimmer\", \"symbolic\": true } eintragen. symbolic: true blendet den Hinweis „Allgemeines Symbolbild – kein abgebildetes Kundenprojekt“ ein.",
+
+  "steps": [
+    { "title": "Anfrage stellen", "text": "Füllen Sie das kurze Formular aus oder kontaktieren Sie uns per Telefon oder WhatsApp." },
+    { "title": "Angebot erhalten", "text": "Wir prüfen den Umfang und melden uns mit einem individuellen, transparenten Angebot." },
+    { "title": "Reinigung durchführen lassen", "text": "Nach Ihrer Zusage vereinbaren wir den Termin – wir kümmern uns um die Sauberkeit." }
+  ],
+
+  "pricing": {
+    "title": "Preis auf Anfrage",
+    "text": "Die Kosten werden individuell berechnet. Senden Sie uns eine Anfrage – wir prüfen den Umfang und erstellen ein passendes Angebot.",
+    "factors": ["Art der Reinigung", "Fläche", "Zustand", "Zugänglichkeit", "Zeitaufwand", "Abtransport"]
+  },
+
+  "benefits": [
+    { "icon": "gem", "title": "Gründlich bis ins Detail", "text": "Sorgfältige Reinigung mit Blick für die Stellen, die man sonst übersieht." },
+    { "icon": "calendar", "title": "Flexibel & termintreu", "text": "Termine nach Ihrem Bedarf – einmalig oder regelmäßig." },
+    { "icon": "leaf", "title": "Alles aus einer Hand", "text": "Von der Wohnungsreinigung bis zum Bauschutt-Abtransport – ein Ansprechpartner." },
+    { "icon": "receipt", "title": "Transparente Angebote", "text": "Keine Pauschalen von der Stange – Sie erhalten ein Angebot nach tatsächlichem Bedarf." }
+  ],
+
+  "beforeAfter": {
+    "items": [],
+    "_hinweis": "Noch keine echten Aufnahmen. Später z. B. { \"before\": {\"src\": …, \"width\": …, \"height\": …, \"alt\": …}, \"after\": {…}, \"caption\": \"Wohnungsreinigung nach Renovierung, Wien 1170\" } eintragen. Solange leer, wird eine gekennzeichnete Illustration gezeigt."
+  },
+
+  "form": {
+    "timeWindows": [
+      { "value": "egal", "label": "Keine Präferenz" },
+      { "value": "vormittag", "label": "Vormittag (08–12 Uhr)" },
+      { "value": "mittag", "label": "Mittag (12–15 Uhr)" },
+      { "value": "nachmittag", "label": "Nachmittag (15–19 Uhr)" }
+    ],
+    "nonBindingNote": "Ihre Anfrage ist unverbindlich. Nach der Prüfung melden wir uns bei Ihnen und besprechen den genauen Umfang sowie das individuelle Angebot.",
+    "successText": "Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Sie ist noch keine Terminbestätigung – wir prüfen sie und melden uns bei Ihnen."
+  },
+
+  "legal": [
+    { "label": "Impressum", "href": "/impressum.html" },
+    { "label": "Datenschutz", "href": "/datenschutz.html" }
+  ]
+}

@@ -1,0 +1,77 @@
+// Impressum, Datenschutz und 404 – als deutlich gekennzeichnete Platzhalter.
+// Rechtstexte werden NICHT erfunden; sie müssen vor Veröffentlichung durch geprüfte Inhalte ersetzt werden.
+import { esc } from './util.mjs';
+import { icon } from './icons.mjs';
+import { head, header, footer } from './layout.mjs';
+
+function page(site, { title, path, body }) {
+  return `${head(site, { title: `${title} – ${site.site.name}`, description: `${title} von ${site.site.name}, ${site.site.tagline}.`, path, noindex: !site.site.published })}
+<body class="page-legal">
+${header(site, { prefix: '/' })}
+<main id="main" class="legal" tabindex="-1">
+  <div class="container legal__inner">
+    <h1>${esc(title)}</h1>
+    <p class="notice notice--warn">${icon('alert')}<span><strong>Platzhalter:</strong> Dieser Text ist noch nicht rechtlich geprüft und muss vor der Veröffentlichung der Website durch vollständige, geprüfte Angaben ersetzt werden.</span></p>
+    ${body}
+    <p><a class="btn btn--outline" href="/">${icon('arrowRight', 'icon--flip')} Zurück zur Startseite</a></p>
+  </div>
+</main>
+${footer(site, { prefix: '/' })}
+</body>
+</html>
+`;
+}
+
+export function renderImpressum(site) {
+  const c = site.contact;
+  return page(site, {
+    title: 'Impressum',
+    path: '/impressum.html',
+    body: `<h2>Angaben zum Unternehmen</h2>
+    <p>${esc(site.site.name)} – ${esc(site.site.tagline)}<br>
+    ${esc(c.address.street)}, ${esc(c.address.zip)} ${esc(c.address.city)} <em>(vorläufige Adresse)</em><br>
+    Telefon: ${esc(c.phone)}<br>E-Mail: ${esc(c.email)}</p>
+    <h2>Noch zu ergänzen</h2>
+    <p>Folgende Angaben sind vor der Veröffentlichung vom Unternehmen bereitzustellen und rechtlich prüfen zu lassen (u. a. nach § 5 E-Commerce-Gesetz, § 14 UGB und § 25 Mediengesetz):</p>
+    <ul>
+      <li>vollständiger Name bzw. Firmenwortlaut und Rechtsform</li>
+      <li>Unternehmensgegenstand</li>
+      <li>Firmenbuchnummer und Firmenbuchgericht (falls eingetragen)</li>
+      <li>UID-Nummer (falls vorhanden)</li>
+      <li>Mitgliedschaft bei der Wirtschaftskammer, anwendbare gewerberechtliche Vorschriften, Aufsichtsbehörde</li>
+      <li>Angaben zur Offenlegung nach dem Mediengesetz</li>
+    </ul>`,
+  });
+}
+
+export function renderDatenschutz(site) {
+  return page(site, {
+    title: 'Datenschutzerklärung',
+    path: '/datenschutz.html',
+    body: `<h2>Technischer Stand dieser Website (Information für die Erstellung der Erklärung)</h2>
+    <p>Die folgenden Punkte beschreiben, wie die Website derzeit technisch arbeitet. Sie ersetzen keine rechtlich geprüfte Datenschutzerklärung.</p>
+    <ul>
+      <li><strong>Anfrageformular:</strong> Leistung, Wunschtermin, Uhrzeit, Fläche, Name, Telefonnummer, E-Mail-Adresse und Nachricht werden an den Server übertragen und in einer Datenbank auf dem Server gespeichert. Zugriff hat nur der passwortgeschützte Betreiberbereich.</li>
+      <li><strong>Bewertungsformular:</strong> Name bzw. Initialen, gewählte Leistung, Sternebewertung und Text werden gespeichert und erst nach manueller Freigabe veröffentlicht.</li>
+      <li><strong>Keine Analyse- oder Werbedienste:</strong> Es werden keine Tracking-, Analyse- oder Marketing-Cookies eingesetzt und keine externen Schriftarten, Karten oder Skripte geladen.</li>
+      <li><strong>Cookies:</strong> Nur im Betreiberbereich wird nach der Anmeldung ein technisch notwendiges Sitzungs-Cookie gesetzt.</li>
+      <li><strong>WhatsApp:</strong> Der WhatsApp-Link öffnet WhatsApp erst nach einem Klick; dabei gelten die Datenschutzbestimmungen von WhatsApp/Meta.</li>
+    </ul>
+    <h2>Noch zu ergänzen</h2>
+    <ul>
+      <li>Verantwortlicher mit vollständigen Kontaktdaten</li>
+      <li>Zwecke und Rechtsgrundlagen der Verarbeitung (DSGVO)</li>
+      <li>Speicherdauer bzw. Löschfristen für Anfragen und Bewertungen</li>
+      <li>Hosting-Anbieter und ggf. Auftragsverarbeiter (z. B. E-Mail-Versand)</li>
+      <li>Rechte der betroffenen Personen und Beschwerderecht bei der Datenschutzbehörde</li>
+    </ul>`,
+  });
+}
+
+export function render404(site) {
+  return page(site, {
+    title: 'Seite nicht gefunden',
+    path: '/404.html',
+    body: `<p>Die gesuchte Seite existiert leider nicht. Über die Startseite gelangen Sie zu allen Leistungen und zum Anfrageformular.</p>`,
+  }).replace(/<p class="notice notice--warn">[\s\S]*?<\/p>/, '');
+}
