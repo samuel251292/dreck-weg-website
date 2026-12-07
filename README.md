@@ -42,18 +42,31 @@ src/render/*.mjs         HTML-Vorlagen (Startseite, Rechtliches, Betreiberbereic
 src/assets/css/main.css  Stylesheet (mobile first; Tokens, Komponenten, Abschnitte, Breakpoints, Bewegung)
 src/assets/js/main.js    Navigation, Slider (Scroll Snap), Formulare, Bewertungen, Parallax, „Nach oben“
 src/assets/js/admin.js   Betreiberbereich
-server/                  HTTP-Server, API, Validierung, SQLite-Speicherung (node:sqlite)
+server/handler.mjs       API und Auslieferung (gemeinsam für lokal und Vercel)
+server/db.mjs            Speicherung lokal in SQLite (node:sqlite)
+server/neon.mjs          Speicherung online in Neon/Postgres (HTTP, ohne Pakete)
+api/handler.mjs          Vercel-Funktion für /api/*
+vercel.json              Vercel: Build, Weiterleitung /api/*, Sicherheitsheader
 scripts/build.mjs        Produktions-Build → dist/
-test/                    API-Tests (node:test)
+test/                    API- und Vercel-Tests (node:test)
 data/                    Datenbank (nicht im Repository, nicht öffentlich ausgeliefert)
 ```
 
+## Online-Betrieb (Vercel + Neon)
+
+- Vercel-Projekt `dreck-weg` ist mit diesem Repository verbunden: Jeder Push auf `main` geht automatisch online, jeder Pull Request bekommt eine Vorschau-Adresse.
+- Statische Seiten liefert Vercel aus `dist/` aus, `/api/*` läuft über `api/handler.mjs`.
+- Datenbank: Neon (Vercel → Projekt → Storage). Vercel setzt `DATABASE_URL` automatisch; die Tabellen legt die Website beim ersten Aufruf selbst an.
+- In Vercel unter Settings → Environment Variables `ADMIN_PASSWORD` (mind. 12 Zeichen) setzen, sonst ist der Betreiberbereich deaktiviert.
+- Ohne verbundene Datenbank antworten Formulare mit einem Hinweis, Telefon und WhatsApp funktionieren weiter.
+- Tests gegen eine leere Neon-Testdatenbank: `TEST_DATABASE_URL=… npm test`.
+
 ## Sicherheit & Datenschutz (technisch umgesetzt)
 
-- Anfragen und Bewertungen werden serverseitig validiert, bereinigt und in SQLite **außerhalb** von `dist/` gespeichert.
-- Spam-Schutz: verstecktes Feld, Mindest-Ausfüllzeit, Rate-Limit pro IP; Login-Rate-Limit.
+- Anfragen und Bewertungen werden serverseitig validiert, bereinigt und in der Datenbank (lokal SQLite, online Neon) **außerhalb** von `dist/` gespeichert.
+- Spam-Schutz: verstecktes Feld, Mindest-Ausfüllzeit, Rate-Limit pro IP (online in der Datenbank, IP nur als Hash); Login-Rate-Limit.
 - Bewertungen sind erst nach Freigabe öffentlich (`GET /api/reviews` liefert nur freigegebene).
-- Betreiberbereich: Passwort aus `.env`, HttpOnly-/SameSite=Strict-Sitzungscookie, Herkunftsprüfung bei schreibenden Anfragen.
+- Betreiberbereich: Passwort aus `.env` bzw. Vercel-Umgebungsvariable, Sitzungen in der Datenbank, HttpOnly-/SameSite=Strict-Sitzungscookie, Herkunftsprüfung bei schreibenden Anfragen.
 - Strenge Content-Security-Policy, keine externen Skripte, Schriften, Karten oder Tracker → derzeit kein Cookie-Banner nötig.
 - Hinter einem Reverse-Proxy `TRUST_PROXY=1` setzen und HTTPS verwenden.
 

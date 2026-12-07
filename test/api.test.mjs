@@ -13,7 +13,8 @@ let server, base;
 
 before(async () => {
   await build({ outDir: path.join(tmp, 'dist'), quiet: true });
-  ({ server } = createApp({ distDir: path.join(tmp, 'dist'), dataDir: path.join(tmp, 'data'), adminPassword: PASSWORD }));
+  // Mit TEST_DATABASE_URL laufen dieselben Tests gegen eine (leere!) Neon-Testdatenbank.
+  ({ server } = await createApp({ distDir: path.join(tmp, 'dist'), dataDir: path.join(tmp, 'data'), databaseUrl: process.env.TEST_DATABASE_URL || '', adminPassword: PASSWORD }));
   await new Promise((r) => server.listen(0, r));
   base = `http://127.0.0.1:${server.address().port}`;
 });

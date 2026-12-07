@@ -11,8 +11,9 @@ if (!existsSync(path.join(distDir, 'index.html'))) {
 }
 
 const port = Number(process.env.PORT) || 3000;
-const { server, adminEnabled } = createApp({
+const { server, adminEnabled } = await createApp({
   distDir,
+  databaseUrl: process.env.DATABASE_URL || '',
   dataDir: path.resolve(ROOT, process.env.DATA_DIR || 'data'),
   adminPassword: process.env.ADMIN_PASSWORD || '',
   production: process.env.NODE_ENV === 'production',
