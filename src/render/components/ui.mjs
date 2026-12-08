@@ -198,6 +198,7 @@ export function reviewsBlock(site, { titleId = 'reviews-title', title = 'Das sag
           </div>
         </div>
         <ul class="reviews__list" data-reviews-list hidden></ul>
+        <div class="dots reviews__dots" data-reviews-dots hidden></div>
       </div>
     </div>
   </div>

@@ -105,3 +105,9 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
   JPG + AVIF, Eintrag in `content/site.json`.
 - Tests: `test/notify.test.mjs` (Inhalt, Maskierung, Antwortadresse, Fehlertoleranz, Spam wird nicht gemeldet) und
   Prüfung, dass alle Vorher-Nachher-Einträge vollständig sind und die Bilder existieren.
+
+## Bewertungen auf dem Handy wischbar (Nachtrag)
+
+- Unter 768 px stehen die freigegebenen Bewertungen nebeneinander und lassen sich seitlich wischen
+  (Scroll-Snap, die nächste Karte ist angeschnitten sichtbar). Darunter Punkte zur Orientierung, antippbar und per Tastatur bedienbar.
+- Ab 768 px unverändert als Raster (2 bzw. 3 Spalten).
