@@ -19,7 +19,7 @@
       "alt": "Eine Hand im gelben Handschuh reinigt eine Fensterscheibe mit einem Mikrofasertuch.",
       "symbolic": true
     },
-    "_heroImage_hinweis": "KI-generiertes Symbolbild (siehe Ordner Dreck Weg/website/public/images/PROVENANCE.md). Durch ein eigenes Foto ersetzen und symbolic auf false setzen.",
+    "_heroImage_hinweis": "KI-generiertes Symbolbild (siehe Ordner Dreck Weg/website/public/images/PROVENANCE.md). Durch ein eigenes Foto ersetzen. symbolic dient nur als interne Markierung (kein sichtbarer Hinweis auf der Seite).",
     "logo": {
       "src": "/assets/img/logo.png",
       "width": 640,
@@ -158,7 +158,7 @@
       "frequency": "monatlich"
     }
   ],
-  "_services_image_hinweis": "image: null zeigt eine gestaltete Bildfläche ohne Foto. Für ein Foto z. B. { \"src\": \"/assets/images/wohnung.webp\", \"width\": 800, \"height\": 600, \"alt\": \"Helles, aufgeräumtes Wohnzimmer\", \"symbolic\": true } eintragen. symbolic: true blendet den Hinweis „Allgemeines Symbolbild – kein abgebildetes Kundenprojekt“ ein.",
+  "_services_image_hinweis": "image: null zeigt eine gestaltete Bildfläche ohne Foto. Für ein Foto z. B. { \"src\": \"/assets/images/wohnung.webp\", \"width\": 800, \"height\": 600, \"alt\": \"Helles, aufgeräumtes Wohnzimmer\", \"symbolic\": true } eintragen. symbolic: true markiert intern ein Symbolbild (ohne sichtbaren Hinweis).",
   "steps": [
     {
       "title": "Anfrage stellen",

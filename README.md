@@ -31,8 +31,8 @@ Betreiberbereich: `/admin/` – Anfragen ansehen, Status setzen, löschen; Bewer
 - **Kennzahlen-Leiste** (`facts`), **Hero-Merkmale** (`heroBadges`), **Über uns** (`about`), **FAQ** (`faq`)
 - **Navigation, rechtliche Links, Social-Media-Links** (leer = im Footer ausgeblendet)
 - **Formularoptionen** (Uhrzeitfenster, Hinweistexte)
-- **Bilder:** pro Leistung `image` (siehe `_services_image_hinweis`); `symbolic: true` blendet automatisch
-  „Allgemeines Symbolbild – kein abgebildetes Kundenprojekt.“ ein. Bilddateien nach `src/assets/images/`.
+- **Bilder:** pro Leistung `image` (siehe `_services_image_hinweis`); `symbolic: true` markiert ein
+  Symbolbild nur intern (kein sichtbarer Hinweis). Bilddateien nach `src/assets/images/`.
 - **Vorher-Nachher:** `beforeAfter.items` – solange leer, wird eine gekennzeichnete Illustration gezeigt.
 
 Nach Änderungen: `npm run build` (im Dev-Modus automatisch).
@@ -87,7 +87,7 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 - [ ] E-Mail-Benachrichtigung bei neuen Anfragen (noch nicht umgesetzt – Anfragen nur im Betreiberbereich sichtbar)
 - [ ] Backup der Datenbank (`data/`) und Löschfristen festlegen
 - [ ] **Neues Logo** als Datei (SVG bevorzugt) einsetzen – derzeit noch das bisherige `logo.png`
-- [ ] Eigene Fotos bzw. gekennzeichnete Symbolbilder einfügen (Platzhalter sind als „Platzhalter – Foto folgt“ markiert)
+- [ ] Eigene Fotos statt Symbolbild einfügen (Platzhalter sind als „Platzhalter – Foto folgt“ markiert)
 - [ ] Texte und Team-Fotos für „Über uns“, echte Referenzen (Seite `/referenzen/` ist bis dahin `noindex`)
 - [ ] Optional: Foto-Upload im Anfrageformular
 - [ ] Danach `site.published` auf `true` setzen
