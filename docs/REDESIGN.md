@@ -101,7 +101,7 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 - `beforeAfter.items` unterstützt jetzt mehrere Projekte: Das erste erscheint auf der Startseite, alle auf `/referenzen/`
   (Raster, ab 1024 px zweispaltig, einzelnes Projekt mittig). Sobald mindestens ein echtes Projekt eingetragen ist,
   ist `/referenzen/` nicht mehr `noindex` und steht in der Sitemap. Ohne Fotos bleibt die gekennzeichnete Illustration.
-- Neues Hilfsprogramm `npm run vorher-nachher` (macOS/sips): Zuschnitt 16:10, max. 1600 px, Metadaten (GPS) entfernt,
+- Neues Hilfsprogramm `npm run vorher-nachher` (macOS/sips): Zuschnitt 16:10, max. 1200 px, Metadaten (GPS) entfernt,
   JPG + AVIF, Eintrag in `content/site.json`.
 - Tests: `test/notify.test.mjs` (Inhalt, Maskierung, Antwortadresse, Fehlertoleranz, Spam wird nicht gemeldet) und
   Prüfung, dass alle Vorher-Nachher-Einträge vollständig sind und die Bilder existieren.
@@ -127,3 +127,12 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 - `/referenzen/` sagt bei reinen Beispielen ausdrücklich, dass keine eigenen Aufträge gezeigt werden, und bleibt `noindex`
   bzw. außerhalb der Sitemap, bis echte Auftragsfotos (ohne `example`) eingetragen sind.
 - Die gelieferten Nebeneinander-Collagen wurden in Vorher/Nachher geteilt; Zuschnitt 16:10, Metadaten entfernt, JPG + AVIF.
+
+## Beispielbilder ersetzt, Bildfehler behoben (Nachtrag)
+
+- Die bisherigen Beispielbilder (aus Collagen geteilt) wurden auf Wunsch des Betreibers entfernt und durch zwei neue,
+  getrennt gelieferte Bildpaare ersetzt: „Fensterreinigung außen“ und „Fensterfront außen“ (weiterhin als
+  „Beispielhafte Darstellung“ gekennzeichnet).
+- Fehler behoben: Bei ungerader Bildhöhe erzeugt `sips` AVIF-Dateien, die Chrome nicht anzeigt – das Vorher-Bild war
+  dann unsichtbar und man sah zweimal „Nachher“. Das Hilfsprogramm schneidet jetzt immer auf gerade Maße zu; ein Test prüft das.
+- Maximalbreite der Vorher-Nachher-Bilder von 1600 auf 1200 px gesenkt (angezeigt werden höchstens ca. 860 px) – etwa halbe Ladegröße.

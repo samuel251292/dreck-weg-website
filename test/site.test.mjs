@@ -67,6 +67,8 @@ test('Vorher-Nachher-Einträge sind vollständig und die Bilder vorhanden', () =
     for (const img of [it.before, it.after]) {
       assert.ok(img.src && img.width > 0 && img.height > 0 && img.alt, `unvollständig: ${JSON.stringify(img)}`);
       assert.ok(hasAsset(img.src), `Bild fehlt: ${img.src}`);
+      // Browser zeigen AVIF-Dateien mit ungeraden Maßen nicht an (Vorher-Bild wäre unsichtbar)
+      assert.ok(img.width % 2 === 0 && img.height % 2 === 0, `ungerade Bildmaße: ${img.src}`);
     }
   }
 });
