@@ -13,6 +13,9 @@
     "description": "Reinigungsservice in Wien: Wohnungs- und Hausreinigung, Büroreinigung, Reinigung nach Renovierung, Bauschutt-Abtransport sowie Fenster- und Fassadenreinigung. Kostenlos und unverbindlich anfragen.",
     "claim": "Sauberkeit, die man spürt.",
     "claimAlt": "Sauber. Einfach. Dreck Weg.",
+    "heroImage": { "src": "/assets/img/reinigung.webp", "width": 960, "height": 1200, "alt": "Eine Hand im gelben Handschuh reinigt eine Fensterscheibe mit einem Mikrofasertuch.", "symbolic": true },
+    "_heroImage_hinweis": "KI-generiertes Symbolbild (siehe Ordner Dreck Weg/website/public/images/PROVENANCE.md). Durch ein eigenes Foto ersetzen und symbolic auf false setzen.",
+    "logo": { "src": "/assets/img/logo.png", "width": 640, "height": 158 },
     "heroText": "Gründliche Reinigung für Wohnungen, Häuser, Büros, Baustellen, Fenster und Fassaden – individuell geplant und unkompliziert angefragt."
   },
 
@@ -39,8 +42,8 @@
 
   "nav": [
     { "label": "Leistungen", "href": "#leistungen" },
+    { "label": "Rhythmus", "href": "#rhythmus" },
     { "label": "So funktioniert’s", "href": "#ablauf" },
-    { "label": "Warum Dreck Weg?", "href": "#warum" },
     { "label": "Bewertungen", "href": "#bewertungen" },
     { "label": "Kontakt", "href": "#anfrage" }
   ],
@@ -96,6 +99,17 @@
     { "title": "Reinigung durchführen lassen", "text": "Nach Ihrer Zusage vereinbaren wir den Termin – wir kümmern uns um die Sauberkeit." }
   ],
 
+  "rhythm": {
+    "title": "Einmal glänzend – oder dauerhaft gepflegt.",
+    "text": "Ob einmalige Grundreinigung oder fester Rhythmus: Sie wählen bei der Anfrage, wie oft Sie uns brauchen. Regelmäßige Termine stimmen wir persönlich mit Ihnen ab.",
+    "items": [
+      { "value": "einmalig", "text": "Grundreinigung, Endreinigung nach dem Umbau oder vor dem Einzug." },
+      { "value": "woechentlich", "text": "Für Büros, Geschäftslokale und Haushalte, die jede Woche gepflegt sein sollen." },
+      { "value": "zweiwoechentlich", "text": "Der ausgewogene Rhythmus für Wohnung und Haus." },
+      { "value": "monatlich", "text": "Regelmäßige Pflege von Stiegenhaus, Eingangsbereich oder Fenstern." }
+    ]
+  },
+
   "pricing": {
     "title": "Preis auf Anfrage",
     "text": "Die Kosten werden individuell berechnet. Senden Sie uns eine Anfrage – wir prüfen den Umfang und erstellen ein passendes Angebot.",
@@ -121,6 +135,13 @@
       { "value": "mittag", "label": "Mittag (12–15 Uhr)" },
       { "value": "nachmittag", "label": "Nachmittag (15–19 Uhr)" }
     ],
+    "frequencies": [
+      { "value": "einmalig", "label": "Einmalig" },
+      { "value": "woechentlich", "label": "Wöchentlich" },
+      { "value": "zweiwoechentlich", "label": "Alle 2 Wochen" },
+      { "value": "monatlich", "label": "Monatlich" }
+    ],
+    "_frequencies_hinweis": "Gewünschter Rhythmus im Anfrageformular. Regelmäßige Termine werden individuell vereinbart – das Formular ist keine Buchung.",
     "nonBindingNote": "Ihre Anfrage ist unverbindlich. Nach der Prüfung melden wir uns bei Ihnen und besprechen den genauen Umfang sowie das individuelle Angebot.",
     "successText": "Vielen Dank! Ihre Anfrage ist bei uns eingegangen. Sie ist noch keine Terminbestätigung – wir prüfen sie und melden uns bei Ihnen."
   },

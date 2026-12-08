@@ -36,6 +36,7 @@ const SCHEMA = [
     at BIGINT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS rate_hits_key_at ON rate_hits (key, at)`,
+  `ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS frequency TEXT`,
 ];
 
 export function sqlEndpoint(connectionString) {
@@ -78,9 +79,9 @@ export function openNeon(connectionString) {
     init,
 
     async addInquiry(i) {
-      const r = await run(`INSERT INTO inquiries (created_at, service, wish_date, time_window, area, name, phone, email, message)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
-      [now(), i.service, i.date, i.timeWindow, i.area, i.name, i.phone, i.email, i.message]);
+      const r = await run(`INSERT INTO inquiries (created_at, service, wish_date, time_window, frequency, area, name, phone, email, message)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id`,
+      [now(), i.service, i.date, i.timeWindow, i.frequency ?? null, i.area, i.name, i.phone, i.email, i.message]);
       return Number(r.rows[0].id);
     },
     listInquiries: async () => num((await run('SELECT * FROM inquiries ORDER BY id DESC')).rows, 'id'),

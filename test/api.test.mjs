@@ -23,7 +23,7 @@ after(() => new Promise((r) => server.close(r)));
 const post = (p, body, headers = {}) => fetch(base + p, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
 const tomorrow = () => new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 const validInquiry = () => ({
-  service: 'wohnung', date: tomorrow(), timeWindow: 'vormittag', area: '80 m²',
+  service: 'wohnung', date: tomorrow(), timeWindow: 'vormittag', frequency: 'zweiwoechentlich', area: '80 m²',
   name: 'Test Person', phone: '+43 660 123 45 67', email: 'test@beispiel.at', message: 'Bitte\nmit Fenstern',
   privacy: true, website: '', startedAt: Date.now() - 10000,
 });
@@ -62,6 +62,12 @@ test('Ungültige Anfrage liefert Feldfehler', async () => {
   assert.equal(res.status, 422);
   const body = await res.json();
   for (const f of ['service', 'email', 'phone', 'name', 'privacy']) assert.ok(body.fields[f], `Fehler für ${f} erwartet`);
+});
+
+test('Ungültiger Rhythmus wird abgelehnt', async () => {
+  const res = await post('/api/inquiries', { ...validInquiry(), frequency: 'taeglich-3x' });
+  assert.equal(res.status, 422);
+  assert.ok((await res.json()).fields.frequency);
 });
 
 test('Datum in der Vergangenheit wird abgelehnt', async () => {
@@ -123,6 +129,7 @@ test('Anfragestatus ändern und löschen', async () => {
   const { inquiries } = await (await fetch(base + '/api/admin/inquiries', { headers: { cookie } })).json();
   const id = inquiries[0].id;
   assert.equal(inquiries[0].message, 'Bitte\nmit Fenstern');
+  assert.equal(inquiries[0].frequency, 'zweiwoechentlich');
   const h = { cookie, 'Content-Type': 'application/json' };
   assert.equal((await fetch(`${base}/api/admin/inquiries/${id}`, { method: 'PATCH', headers: h, body: JSON.stringify({ status: 'kontaktiert' }) })).status, 200);
   assert.equal((await fetch(`${base}/api/admin/inquiries/${id}`, { method: 'PATCH', headers: h, body: JSON.stringify({ status: 'quatsch' }) })).status, 422);
