@@ -2,7 +2,7 @@
 import { esc, telHref, waHref, mailHref, pad2 } from './util.mjs';
 import { icon } from './icons.mjs';
 import { head, header, footer } from './layout.mjs';
-import { heroIllustration, servicePlaceholder, beforeIllustration, afterIllustration } from './illustrations.mjs';
+import { beforeIllustration, afterIllustration } from './illustrations.mjs';
 
 const SYMBOL_NOTE = 'Allgemeines Symbolbild – kein abgebildetes Kundenprojekt.';
 
@@ -13,7 +13,7 @@ function picture(img, { eager = false, cls = '' } = {}) {
   </figure>`;
 }
 
-function eyebrow(text) { return `<p class="eyebrow">${esc(text)}</p>`; }
+const eyebrow = (text, cls = '') => `<p class="eyebrow ${cls}">${esc(text)}</p>`;
 
 function carouselDots(count, label) {
   return `<div class="dots" data-dots role="group" aria-label="${esc(label)}">${
@@ -21,24 +21,39 @@ function carouselDots(count, label) {
   }</div>`;
 }
 
+// „Sauberkeit, die man spürt.“ → zweiter Teil kursiv hervorgehoben
+function claim(text) {
+  const i = text.indexOf(', ');
+  return i < 0 ? esc(text) : `${esc(text.slice(0, i + 1))}<br> <em>${esc(text.slice(i + 2))}</em>`;
+}
+
 function hero(site) {
   const c = site.contact;
+  const img = site.site.heroImage;
   return `<section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container hero__grid">
-    <div class="hero__visual" data-parallax="0.06">${heroIllustration()}</div>
     <div class="hero__content">
-      <span class="rule" aria-hidden="true"></span>
-      <h1 id="hero-title" class="hero__title">${esc(site.site.claim).replace(', ', ',<br> ')}</h1>
+      ${eyebrow(`Reinigungsservice · ${c.serviceArea}`, 'eyebrow--line')}
+      <h1 id="hero-title" class="hero__title">${claim(site.site.claim)}</h1>
       <p class="hero__lead">${esc(site.site.heroText)}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="#anfrage">Kostenlos anfragen ${icon('arrowRight')}</a>
-        <a class="btn btn--text" href="${waHref(c.whatsapp, c.whatsappMessage)}" target="_blank" rel="noopener">${icon('whatsapp')} Über WhatsApp kontaktieren</a>
+        <a class="btn btn--primary btn--lg" href="#anfrage">Wunschtermin anfragen ${icon('arrowRight')}</a>
+        <a class="btn btn--ghost btn--lg" href="${waHref(c.whatsapp, c.whatsappMessage)}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp</a>
       </div>
-      <ul class="hero__checks">
-        <li>${icon('check')}Reinigungsservice in ${esc(c.serviceArea)}</li>
-        <li>${icon('check')}Preis individuell auf Anfrage</li>
-        <li>${icon('check')}Anfrage kostenlos &amp; unverbindlich</li>
+      <ul class="hero__facts">
+        <li><strong>Wien</strong><span>Ihr Service vor Ort</span></li>
+        <li><strong>Individuell</strong><span>Angebot nach Aufwand</span></li>
+        <li><strong>Kostenlos</strong><span>Anfrage unverbindlich</span></li>
       </ul>
+    </div>
+    <div class="hero__visual">
+      <div class="hero__photo" data-parallax="0.05">${img ? picture(img, { eager: true }) : ''}</div>
+      <a class="hero__card" href="#anfrage">
+        <span class="hero__card-icon">${icon('calendar')}</span>
+        <span><span class="hero__card-label">Ihr Termin</span>Leistung, Rhythmus und Wunschtermin in einer Minute anfragen</span>
+        ${icon('arrowRight')}
+      </a>
+      <span class="hero__star" aria-hidden="true">${icon('star4')}</span>
     </div>
   </div>
 </section>`;
@@ -60,22 +75,24 @@ function trust(site) {
 }
 
 function services(site) {
-  const variants = ['a', 'b', 'c', 'd', 'e'];
   const cards = site.services.map((s, i) => `<li class="service">
-      ${s.image ? picture(s.image, { cls: 'service__media' }) : servicePlaceholder(icon(s.icon), variants[i % variants.length])}
+      ${s.image ? picture(s.image, { cls: 'service__media' }) : ''}
       <div class="service__body">
-        <span class="service__icon">${icon(s.icon)}</span>
+        <div class="service__top">
+          <span class="service__icon">${icon(s.icon)}</span>
+          <span class="service__num" aria-hidden="true">${pad2(i + 1)}</span>
+        </div>
         <h3 class="service__title">${esc(s.title)}</h3>
         <p class="service__text">${esc(s.text)}</p>
-        <a class="service__link" href="#anfrage" data-service-link="${esc(s.id)}">Diese Leistung anfragen ${icon('arrowRight')}<span class="visually-hidden">: ${esc(s.title)}</span></a>
+        <a class="service__link" href="#anfrage" data-service-link="${esc(s.id)}">Termin anfragen ${icon('arrowRight')}<span class="visually-hidden">: ${esc(s.title)}</span></a>
       </div>
     </li>`).join('');
 
   return `<section class="section services" id="leistungen" aria-labelledby="leistungen-title">
   <div class="container">
     <div class="section-head section-head--split" data-reveal>
-      <div>${eyebrow('Was wir reinigen')}<h2 id="leistungen-title">Unsere Leistungen</h2></div>
-      <p class="section-head__intro">Reinigung für private, gewerbliche und bauliche Anforderungen in ${esc(site.contact.serviceArea)} – alles aus einer Hand und individuell auf Ihr Objekt abgestimmt.</p>
+      <div>${eyebrow('Leistungen', 'eyebrow--line')}<h2 id="leistungen-title">Was wir für Sie <em>reinigen</em></h2></div>
+      <p class="section-head__intro">Private, gewerbliche und bauliche Reinigung in ${esc(site.contact.serviceArea)} – alles aus einer Hand und individuell auf Ihr Objekt abgestimmt.</p>
     </div>
     <div class="carousel carousel--services" data-carousel data-reveal>
       <ul class="carousel__track" data-track aria-label="Leistungen, horizontal wischbar">${cards}</ul>
@@ -88,12 +105,37 @@ function services(site) {
 
 function brand(site) {
   return `<section class="brandband" aria-labelledby="brand-title">
-  <div class="brandband__deco" aria-hidden="true" data-parallax="0.12"><span></span><span></span><span></span></div>
+  <div class="brandband__deco" aria-hidden="true" data-parallax="0.1">${icon('star4')}</div>
   <div class="container brandband__inner" data-reveal>
-    ${eyebrow(site.site.name)}
-    <h2 id="brand-title">Mehr als nur sauber.</h2>
-    <p>Wir schaffen gepflegte, angenehme Räume, in denen man sich wohlfühlt – zuhause, im Büro und auf der Baustelle.</p>
+    ${eyebrow(site.site.name, 'eyebrow--light')}
+    <h2 id="brand-title">Mehr als nur <em>sauber.</em></h2>
+    <p>Wir schaffen gepflegte Räume, in denen man gerne ankommt – zuhause, im Büro und nach der Baustelle. Mit Sorgfalt, Diskretion und Respekt vor Ihren Räumen.</p>
     <p class="brandband__claim">${esc(site.site.claimAlt)}</p>
+  </div>
+</section>`;
+}
+
+function rhythm(site) {
+  const r = site.rhythm;
+  const labels = Object.fromEntries(site.form.frequencies.map((f) => [f.value, f.label]));
+  const items = r.items.map((it, i) => `<li>
+      <a class="rhythm__item" href="#anfrage" data-frequency-link="${esc(it.value)}">
+        <span class="rhythm__icon">${icon(i === 0 ? 'sparkle' : 'repeat')}</span>
+        <span class="rhythm__title">${esc(labels[it.value] || it.value)}</span>
+        <span class="rhythm__text">${esc(it.text)}</span>
+        <span class="rhythm__cta">Auswählen ${icon('arrowRight')}<span class="visually-hidden"> und zur Anfrage</span></span>
+      </a>
+    </li>`).join('');
+  const [first, second] = r.title.split(' – ');
+  const title = second ? `${esc(first)}&nbsp;–<br> <em>${esc(second)}</em>` : esc(r.title);
+  return `<section class="section rhythm" id="rhythmus" aria-labelledby="rhythmus-title">
+  <div class="container rhythm__grid">
+    <div class="section-head rhythm__head" data-reveal>
+      ${eyebrow('Ihr Rhythmus', 'eyebrow--line')}
+      <h2 id="rhythmus-title">${title}</h2>
+      <p>${esc(r.text)}</p>
+    </div>
+    <ul class="rhythm__list" data-reveal>${items}</ul>
   </div>
 </section>`;
 }
@@ -107,19 +149,19 @@ function steps(site) {
   const p = site.pricing;
   return `<section class="section steps" id="ablauf" aria-labelledby="ablauf-title">
   <div class="container">
-    <div class="section-head" data-reveal>${eyebrow('In drei Schritten')}<h2 id="ablauf-title">So funktioniert’s</h2></div>
+    <div class="section-head" data-reveal>${eyebrow('In drei Schritten', 'eyebrow--line')}<h2 id="ablauf-title">So <em>einfach</em> geht’s</h2></div>
     <div class="carousel carousel--steps" data-carousel data-reveal>
       <ol class="carousel__track" data-track aria-label="Ablauf in drei Schritten, horizontal wischbar">${cards}</ol>
       ${carouselDots(site.steps.length, 'Schritte durchblättern')}
     </div>
     <div class="price" data-reveal>
-      <span class="price__icon">${icon('receipt')}</span>
       <div class="price__text">
+        ${eyebrow('Transparent', 'eyebrow--light')}
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.text)}</p>
         <ul class="price__factors" aria-label="Der Preis hängt ab von">${p.factors.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
       </div>
-      <a class="btn btn--dark" href="#anfrage">Angebot anfragen ${icon('arrowRight')}</a>
+      <a class="btn btn--gold btn--lg" href="#anfrage">Angebot anfragen ${icon('arrowRight')}</a>
     </div>
   </div>
 </section>`;
@@ -135,8 +177,8 @@ function beforeAfter(site) {
   return `<section class="section ba-section" aria-labelledby="ba-title">
   <div class="container ba-grid">
     <div class="section-head ba-head" data-reveal>
-      <span class="rule" aria-hidden="true"></span>
-      <h2 id="ba-title">Vorher. Nachher. Dreck weg.</h2>
+      ${eyebrow('Der Unterschied', 'eyebrow--line')}
+      <h2 id="ba-title">Vorher. Nachher. <em>Dreck weg.</em></h2>
       <p>Der direkte Vergleich zeigt, was eine gründliche Reinigung bewirken kann. Ziehen Sie den Regler, um den Unterschied zu sehen.</p>
     </div>
     <figure class="ba" data-ba data-reveal>
@@ -155,17 +197,18 @@ function beforeAfter(site) {
 }
 
 function benefits(site) {
-  const items = site.benefits.map((b) => `<li class="benefit" data-reveal>
-      <span class="benefit__icon">${icon(b.icon)}</span>
+  const items = site.benefits.map((b, i) => `<li class="benefit" data-reveal>
+      <div class="benefit__top"><span class="benefit__icon">${icon(b.icon)}</span><span class="benefit__num" aria-hidden="true">${pad2(i + 1)}</span></div>
       <h3>${esc(b.title)}</h3>
       <p>${esc(b.text)}</p>
     </li>`).join('');
   return `<section class="section benefits" id="warum" aria-labelledby="warum-title">
   <div class="container benefits__grid">
     <div class="section-head" data-reveal>
-      ${eyebrow('Ihr Partner in Wien')}
-      <h2 id="warum-title">Warum Dreck Weg?</h2>
+      ${eyebrow('Ihr Partner in Wien', 'eyebrow--line')}
+      <h2 id="warum-title">Warum <em>Dreck Weg?</em></h2>
       <p>Wir sind ein neuer Reinigungsservice in Wien – mit klarer Kommunikation, ehrlichen Angeboten und dem Anspruch, Räume spürbar sauber zu übergeben.</p>
+      <a class="btn btn--outline" href="#anfrage">Jetzt kennenlernen ${icon('arrowRight')}</a>
     </div>
     <ul class="benefits__list">${items}</ul>
   </div>
@@ -179,12 +222,12 @@ function reviews(site) {
   <div class="container">
     <div class="reviews__panel" data-reveal>
       <div class="reviews__head">
-        <span class="rule" aria-hidden="true"></span>
+        ${eyebrow('Ihre Meinung', 'eyebrow--line')}
         <h2 id="bewertungen-title">Bewertungen</h2>
       </div>
       <div class="reviews__content" data-reviews aria-live="polite">
         <div class="reviews__empty" data-reviews-empty>
-          <span class="reviews__icon">${icon('message')}</span>
+          <span class="reviews__icon">${icon('star4')}</span>
           <div>
             <p class="reviews__empty-title">Seien Sie eine der ersten Personen, die Dreck Weg bewertet.</p>
             <p>Wir sind neu in Wien und haben noch keine veröffentlichten Bewertungen. Sie hatten bereits eine Reinigung mit uns? Teilen Sie Ihre Erfahrung.</p>
@@ -192,7 +235,7 @@ function reviews(site) {
         </div>
         <ul class="reviews__list" data-reviews-list hidden></ul>
       </div>
-      <button class="btn btn--outline" type="button" data-review-open>Jetzt Bewertung abgeben ${icon('arrowRight')}</button>
+      <button class="btn btn--outline" type="button" data-review-open>Bewertung abgeben ${icon('arrowRight')}</button>
     </div>
   </div>
 
@@ -245,106 +288,145 @@ function reviews(site) {
 </section>`;
 }
 
+// Auswahlfeld als Kachel bzw. Chip (echtes Radio-Element, nur gestaltet)
+function choice({ name, id, value, label, checked = false, iconName = '', cls = 'chip', describedby = '' }) {
+  return `<label class="${cls}" for="${id}">
+      <input type="radio" id="${id}" name="${name}" value="${esc(value)}"${checked ? ' checked' : ''}${describedby ? ` aria-describedby="${describedby}"` : ''}>
+      <span class="${cls}__box">${iconName ? icon(iconName) : ''}<span class="${cls}__label">${esc(label)}</span></span>
+    </label>`;
+}
+
 function inquiry(site) {
   const c = site.contact;
   const a = c.address;
-  const serviceOptions = site.services.map((s) => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
-  const timeOptions = site.form.timeWindows.map((t) => `<option value="${esc(t.value)}">${esc(t.label)}</option>`).join('');
+  const serviceTiles = site.services.map((s) => choice({ name: 'service', id: `f-service-${s.id}`, value: s.id, label: s.title, iconName: s.icon, cls: 'tile', describedby: 'f-service-err' })).join('');
+  const freqChips = site.form.frequencies.map((f, i) => choice({ name: 'frequency', id: `f-freq-${f.value}`, value: f.value, label: f.label, checked: i === 0 })).join('');
+  const timeChips = site.form.timeWindows.map((t, i) => choice({ name: 'timeWindow', id: `f-time-${t.value}`, value: t.value, label: t.label, checked: i === 0 })).join('');
   return `<section class="section inquiry" id="anfrage" aria-labelledby="anfrage-title">
   <div class="container inquiry__grid">
     <div class="inquiry__intro" data-reveal>
-      <span class="rule" aria-hidden="true"></span>
-      <h2 id="anfrage-title">Jetzt unverbindlich anfragen</h2>
-      <p class="inquiry__lead">Teilen Sie uns kurz mit, was Sie benötigen – wir melden uns schnellstmöglich mit einem individuellen Angebot bei Ihnen.</p>
+      ${eyebrow('Termin anfragen', 'eyebrow--line')}
+      <h2 id="anfrage-title">Ihr <em>Wunschtermin</em> in einer Minute.</h2>
+      <p class="inquiry__lead">Wählen Sie Leistung, Rhythmus und Wunschtermin. Wir prüfen den Aufwand und melden uns persönlich mit einem individuellen Angebot.</p>
       <p class="notice">${icon('info')}<span>${esc(site.form.nonBindingNote)}</span></p>
-
     </div>
 
     <form class="form inquiry__form" novalidate data-inquiry-form data-reveal aria-labelledby="anfrage-title">
-      <p class="form__hint">Pflichtfelder sind mit * gekennzeichnet.</p>
       <div class="form__error-summary" data-error-summary tabindex="-1" hidden></div>
-      <div class="form__grid">
-        <div class="field field--service">
-          <label for="f-service">Gewünschte Leistung *</label>
-          <div class="select"><select id="f-service" name="service" required aria-describedby="f-service-err"><option value="">Bitte Leistung auswählen</option>${serviceOptions}</select>${icon('chevronDown')}</div>
-          <p class="field__error" id="f-service-err" data-error-for="service" hidden></p>
+
+      <fieldset class="step-field">
+        <legend><span class="step-field__num" aria-hidden="true">1</span>Welche Leistung wünschen Sie? *</legend>
+        <div class="tiles">${serviceTiles}</div>
+        <p class="field__error" id="f-service-err" data-error-for="service" hidden></p>
+      </fieldset>
+
+      <fieldset class="step-field">
+        <legend><span class="step-field__num" aria-hidden="true">2</span>Wie oft?</legend>
+        <div class="chips">${freqChips}</div>
+        <p class="field__error" data-error-for="frequency" hidden></p>
+      </fieldset>
+
+      <fieldset class="step-field">
+        <legend><span class="step-field__num" aria-hidden="true">3</span>Wann passt es Ihnen?</legend>
+        <div class="datechips" data-datechips hidden>
+          <p class="step-field__sub" id="f-datechips-label">Nächste Tage</p>
+          <div class="datechips__track" role="group" aria-labelledby="f-datechips-label" data-datechips-track></div>
         </div>
         <div class="field field--date">
-          <label for="f-date">Wunschtermin</label>
+          <label for="f-date" data-date-label>Wunschdatum</label>
           <input id="f-date" name="date" type="date" aria-describedby="f-date-err" data-min-today>
           <p class="field__error" id="f-date-err" data-error-for="date" hidden></p>
         </div>
-        <div class="field field--time">
-          <label for="f-time">Gewünschte Uhrzeit</label>
-          <div class="select"><select id="f-time" name="timeWindow" aria-describedby="f-time-err">${timeOptions}</select>${icon('chevronDown')}</div>
-          <p class="field__error" id="f-time-err" data-error-for="timeWindow" hidden></p>
+        <p class="step-field__sub" id="f-time-label">Uhrzeit</p>
+        <div class="chips" role="group" aria-labelledby="f-time-label">${timeChips}</div>
+        <p class="field__error" data-error-for="timeWindow" hidden></p>
+      </fieldset>
+
+      <fieldset class="step-field">
+        <legend><span class="step-field__num" aria-hidden="true">4</span>Ihre Kontaktdaten</legend>
+        <div class="form__grid">
+          <div class="field field--name">
+            <label for="f-name">Name *</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" data-error-for="name" hidden></p>
+          </div>
+          <div class="field field--phone">
+            <label for="f-phone">Telefon *</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required placeholder="+43 660 123 45 67" aria-describedby="f-phone-err">
+            <p class="field__error" id="f-phone-err" data-error-for="phone" hidden></p>
+          </div>
+          <div class="field field--email">
+            <label for="f-email">E-Mail *</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" data-error-for="email" hidden></p>
+          </div>
+          <div class="field field--area">
+            <label for="f-area">Fläche bzw. Umfang (ca.)</label>
+            <input id="f-area" name="area" type="text" maxlength="60" placeholder="z. B. 80 m²" aria-describedby="f-area-err">
+            <p class="field__error" id="f-area-err" data-error-for="area" hidden></p>
+          </div>
+          <div class="field field--message">
+            <label for="f-message">Nachricht (optional)</label>
+            <textarea id="f-message" name="message" rows="3" maxlength="2000" placeholder="z. B. Zustand, Stockwerk, Lift, Haustiere, besondere Wünsche" aria-describedby="f-message-err"></textarea>
+            <p class="field__error" id="f-message-err" data-error-for="message" hidden></p>
+          </div>
         </div>
-        <div class="field field--area">
-          <label for="f-area">Fläche bzw. Umfang (ca.)</label>
-          <input id="f-area" name="area" type="text" inputmode="text" maxlength="60" placeholder="z. B. 80 m²" aria-describedby="f-area-err">
-          <p class="field__error" id="f-area-err" data-error-for="area" hidden></p>
-        </div>
-        <div class="field field--name">
-          <label for="f-name">Name *</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="f-name-err">
-          <p class="field__error" id="f-name-err" data-error-for="name" hidden></p>
-        </div>
-        <div class="field field--phone">
-          <label for="f-phone">Telefon *</label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="25" required placeholder="z. B. +43 660 123 45 67" aria-describedby="f-phone-err">
-          <p class="field__error" id="f-phone-err" data-error-for="phone" hidden></p>
-        </div>
-        <div class="field field--email">
-          <label for="f-email">E-Mail *</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="f-email-err">
-          <p class="field__error" id="f-email-err" data-error-for="email" hidden></p>
-        </div>
-        <div class="field field--message">
-          <label for="f-message">Nachricht (optional)</label>
-          <textarea id="f-message" name="message" rows="4" maxlength="2000" placeholder="z. B. Zustand, Stockwerk, Lift vorhanden, besondere Wünsche" aria-describedby="f-message-err"></textarea>
-          <p class="field__error" id="f-message-err" data-error-for="message" hidden></p>
-        </div>
-        <div class="field field--check field--privacy">
-          <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="f-privacy-err">
-          <label for="f-privacy">Ich habe die <a href="/datenschutz.html">Datenschutzhinweise</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. *</label>
-          <p class="field__error" id="f-privacy-err" data-error-for="privacy" hidden></p>
-        </div>
+      </fieldset>
+
+      <div class="field field--check field--privacy">
+        <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="f-privacy-err">
+        <label for="f-privacy">Ich habe die <a href="/datenschutz.html">Datenschutzhinweise</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. *</label>
+        <p class="field__error" id="f-privacy-err" data-error-for="privacy" hidden></p>
       </div>
       <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+
+      <p class="summary" data-summary hidden><span class="summary__label">Ihre Anfrage</span><span data-summary-text></span></p>
       <p class="form__status" data-form-status role="status"></p>
-      <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit><span data-submit-label>Jetzt unverbindlich anfragen</span> ${icon('arrowRight')}</button>
-      <p class="form__privacy">${icon('lock')}Ihre Angaben werden vertraulich behandelt und ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.</p>
+      <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit><span data-submit-label>Termin unverbindlich anfragen</span> ${icon('arrowRight')}</button>
+      <p class="form__privacy">${icon('lock')}<span>Vertraulich: Ihre Angaben verwenden wir ausschließlich für Ihre Anfrage. Pflichtfelder sind mit * markiert.</span></p>
       <div class="form__success" data-form-success tabindex="-1" hidden>
         <span class="form__success-icon">${icon('check')}</span>
-        <h3>Anfrage gesendet</h3>
+        <h3>Vielen Dank – Ihre Anfrage ist da.</h3>
         <p>${esc(site.form.successText)}</p>
+        <p class="form__success-alt">Eilig? Rufen Sie uns an: <a href="${telHref(c.phone)}">${esc(c.phone)}</a></p>
         <button class="btn btn--outline" type="button" data-form-reset>Weitere Anfrage stellen</button>
       </div>
     </form>
 
     <div class="contact-card" id="kontakt" data-reveal>
-        <h3>Lieber direkt?</h3>
-        <ul class="contact-list">
-          <li><a href="${telHref(c.phone)}">${icon('phone')}<span><span class="contact-list__label">Anrufen</span>${esc(c.phone)}</span></a></li>
-          <li><a href="${waHref(c.whatsapp, c.whatsappMessage)}" target="_blank" rel="noopener">${icon('whatsapp')}<span><span class="contact-list__label">WhatsApp</span>Nachricht schreiben</span></a></li>
-          <li><a href="${mailHref(c.email)}">${icon('mail')}<span><span class="contact-list__label">E-Mail</span>${esc(c.email)}</span></a></li>
-          <li><span class="contact-list__static">${icon('clock')}<span><span class="contact-list__label">Erreichbarkeit</span>${esc(c.hours)}${c.days ? `, ${esc(c.days)}` : ''}</span></span></li>
-          <li><span class="contact-list__static">${icon('pin')}<span><span class="contact-list__label">Adresse</span>${esc(a.street)}, ${esc(a.zip)} ${esc(a.city)}</span></span></li>
-        </ul>
-      </div>
+      <h3>Lieber persönlich?</h3>
+      <p class="contact-card__lead">Wir sind ${esc(c.hours)}${c.days ? `, ${esc(c.days)}` : ''} für Sie erreichbar.</p>
+      <ul class="contact-list">
+        <li><a href="${telHref(c.phone)}">${icon('phone')}<span><span class="contact-list__label">Anrufen</span>${esc(c.phone)}</span></a></li>
+        <li><a href="${waHref(c.whatsapp, c.whatsappMessage)}" target="_blank" rel="noopener">${icon('whatsapp')}<span><span class="contact-list__label">WhatsApp</span>Nachricht schreiben</span></a></li>
+        <li><a href="${mailHref(c.email)}">${icon('mail')}<span><span class="contact-list__label">E-Mail</span>${esc(c.email)}</span></a></li>
+        <li><span class="contact-list__static">${icon('pin')}<span><span class="contact-list__label">Adresse</span>${esc(a.street)}, ${esc(a.zip)} ${esc(a.city)}</span></span></li>
+      </ul>
+    </div>
   </div>
 </section>`;
 }
 
+// Mobile Aktionsleiste unten: immer ein Klick bis zur Terminanfrage
+function ctaBar(site) {
+  const c = site.contact;
+  return `<div class="cta-bar" data-cta-bar>
+  <a class="btn btn--primary cta-bar__main" href="#anfrage">${icon('calendar')} Termin anfragen</a>
+  <a class="cta-bar__icon" href="${telHref(c.phone)}" aria-label="Anrufen: ${esc(c.phone)}">${icon('phone')}</a>
+  <a class="cta-bar__icon" href="${waHref(c.whatsapp, c.whatsappMessage)}" target="_blank" rel="noopener" aria-label="Über WhatsApp kontaktieren (öffnet WhatsApp)">${icon('whatsapp')}</a>
+</div>`;
+}
+
 export function renderHome(site) {
-  return `${head(site, { title: site.site.title, description: site.site.description, path: '/', ld: true })}
-<body>
+  return `${head(site, { title: site.site.title, description: site.site.description, path: '/', ld: true, preload: site.site.heroImage?.src })}
+<body class="page-home">
 ${header(site)}
 <main id="main" tabindex="-1">
 ${hero(site)}
 ${trust(site)}
 ${services(site)}
 ${brand(site)}
+${rhythm(site)}
 ${steps(site)}
 ${beforeAfter(site)}
 ${benefits(site)}
@@ -352,6 +434,7 @@ ${reviews(site)}
 ${inquiry(site)}
 </main>
 ${footer(site)}
+${ctaBar(site)}
 </body>
 </html>
 `;

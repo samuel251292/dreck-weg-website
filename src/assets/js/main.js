@@ -44,6 +44,7 @@
     const y = window.scrollY;
     header?.classList.toggle('is-scrolled', y > 8);
     toTop?.classList.toggle('is-visible', y > window.innerHeight * 0.8);
+    updateCtaBar(y);
     updateParallax();
     ticking = false;
   }
@@ -52,6 +53,21 @@
     window.scrollTo({ top: 0, behavior: behavior() });
     $('#main')?.focus?.({ preventScroll: true });
   });
+
+  /* ---------- Mobile Aktionsleiste: nach dem Hero sichtbar, im Anfragebereich ausgeblendet ---------- */
+  const ctaBar = $('[data-cta-bar]');
+  const inquirySection = $('#anfrage');
+  let inquiryInView = false;
+  if (ctaBar && inquirySection && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => { inquiryInView = entries[0].isIntersecting; updateCtaBar(window.scrollY); }, { rootMargin: '0px 0px -30% 0px' }).observe(inquirySection);
+  }
+  function updateCtaBar(y) {
+    if (!ctaBar) return;
+    const show = mobile.matches && y > window.innerHeight * 0.6 && !inquiryInView;
+    ctaBar.classList.toggle('is-visible', show);
+    document.body.classList.toggle('has-cta-bar', show);
+  }
+  mobile.addEventListener('change', () => updateCtaBar(window.scrollY));
 
   /* ---------- Parallax (nur Desktop/Tablet, nicht bei reduzierter Bewegung) ---------- */
   const parallaxEls = $$('[data-parallax]');
@@ -234,13 +250,79 @@
     const dateInput = $('[data-min-today]', inquiryForm);
     if (dateInput) dateInput.min = todayIso();
 
-    // „Diese Leistung anfragen“ wählt die Leistung im Formular vor
-    $$('[data-service-link]').forEach((a) => a.addEventListener('click', () => {
-      const select = $('#f-service');
-      select.value = a.dataset.serviceLink;
-      select.removeAttribute('aria-invalid');
-      setTimeout(() => select.focus({ preventScroll: true }), reducedMotion.matches ? 0 : 500);
-    }));
+    // „Termin anfragen“ bei einer Leistung bzw. ein Rhythmus wählt die Option im Formular vor
+    function preselect(name, value) {
+      const radio = $(`input[name="${name}"][value="${CSS.escape(value)}"]`, inquiryForm);
+      if (!radio) return;
+      radio.checked = true;
+      $$(`input[name="${name}"]`, inquiryForm).forEach((r) => r.removeAttribute('aria-invalid'));
+      const err = $(`[data-error-for="${name}"]`, inquiryForm);
+      if (err) err.hidden = true;
+      updateSummary();
+      setTimeout(() => radio.focus({ preventScroll: true }), reducedMotion.matches ? 0 : 600);
+    }
+    $$('[data-service-link]').forEach((a) => a.addEventListener('click', () => preselect('service', a.dataset.serviceLink)));
+    $$('[data-frequency-link]').forEach((a) => a.addEventListener('click', () => preselect('frequency', a.dataset.frequencyLink)));
+
+    // Schnellauswahl der nächsten Tage (setzt das normale Datumsfeld)
+    const chipsWrap = $('[data-datechips]', inquiryForm);
+    const chipsTrack = $('[data-datechips-track]', inquiryForm);
+    const dateLabel = $('[data-date-label]', inquiryForm);
+    const fmt = (opts) => new Intl.DateTimeFormat('de-AT', opts);
+    const iso = (d) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+    function syncChips() {
+      if (!chipsTrack || !dateInput) return;
+      $$('.datechip', chipsTrack).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.date === dateInput.value)));
+    }
+    if (chipsWrap && chipsTrack && dateInput) {
+      const start = new Date(); start.setHours(12, 0, 0, 0);
+      for (let i = 1; i <= 14; i++) {
+        const d = new Date(start); d.setDate(start.getDate() + i);
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'datechip'; b.dataset.date = iso(d);
+        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-label', fmt({ weekday: 'long', day: 'numeric', month: 'long' }).format(d));
+        const parts = [
+          ['datechip__wd', fmt({ weekday: 'short' }).format(d).replace('.', '')],
+          ['datechip__d', String(d.getDate())],
+          ['datechip__m', fmt({ month: 'short' }).format(d).replace('.', '')],
+        ];
+        for (const [cls, text] of parts) {
+          const span = document.createElement('span');
+          span.className = cls; span.textContent = text; span.setAttribute('aria-hidden', 'true');
+          b.append(span);
+        }
+        b.addEventListener('click', () => {
+          dateInput.value = dateInput.value === b.dataset.date ? '' : b.dataset.date;
+          dateInput.removeAttribute('aria-invalid');
+          syncChips(); updateSummary();
+        });
+        chipsTrack.append(b);
+      }
+      chipsWrap.hidden = false;
+      if (dateLabel) dateLabel.textContent = 'Oder anderes Datum wählen';
+      dateInput.addEventListener('change', () => { syncChips(); updateSummary(); });
+    }
+
+    // Zusammenfassung über dem Absende-Button
+    const summary = $('[data-summary]', inquiryForm);
+    const summaryText = $('[data-summary-text]', inquiryForm);
+    const labelOf = (name) => { const r = $(`input[name="${name}"]:checked`, inquiryForm); return r ? $(`label[for="${r.id}"]`, inquiryForm)?.textContent.trim() : ''; };
+    function updateSummary() {
+      if (!summary) return;
+      const parts = [labelOf('service')];
+      if (!parts[0]) { summary.hidden = true; return; }
+      parts.push(labelOf('frequency'));
+      if (dateInput?.value) {
+        const [y, m, d] = dateInput.value.split('-').map(Number);
+        parts.push(fmt({ weekday: 'short', day: 'numeric', month: 'long' }).format(new Date(y, m - 1, d, 12)));
+      }
+      const time = $('input[name="timeWindow"]:checked', inquiryForm);
+      if (time && time.value !== 'egal') parts.push(labelOf('timeWindow'));
+      summaryText.textContent = parts.filter(Boolean).join(' · ');
+      summary.hidden = false;
+    }
+    inquiryForm.addEventListener('change', updateSummary);
 
     function validate(d) {
       const e = {};
@@ -294,14 +376,15 @@
       inquiryForm.classList.remove('is-sent');
       success.hidden = true;
       showErrors(inquiryForm, {});
-      $('#f-service').focus();
+      syncChips(); updateSummary();
+      $('input[name="service"]', inquiryForm)?.focus();
     });
 
     // Fehlermarkierung entfernen, sobald korrigiert wird
     inquiryForm.addEventListener('input', (e) => {
       const el = e.target;
       if (el.getAttribute('aria-invalid') === 'true') {
-        el.removeAttribute('aria-invalid');
+        $$(`[name="${el.name}"]`, inquiryForm).forEach((f) => f.removeAttribute('aria-invalid'));
         const p = $(`[data-error-for="${el.name}"]`, inquiryForm);
         if (p) p.hidden = true;
       }

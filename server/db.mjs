@@ -38,6 +38,11 @@ export function openDb(dataDir) {
     );
   `);
 
+  // Spalte „frequency“ (Rhythmus) nachrüsten, falls die Datenbank älter ist.
+  if (!db.prepare('PRAGMA table_info(inquiries)').all().some((c) => c.name === 'frequency')) {
+    db.exec('ALTER TABLE inquiries ADD COLUMN frequency TEXT');
+  }
+
   // Begrenzung pro Aktion im Speicher (lokal reicht das; online übernimmt das die Datenbank).
   const hits = new Map();
 
@@ -47,9 +52,9 @@ export function openDb(dataDir) {
     close: () => db.close(),
 
     addInquiry(i) {
-      const r = db.prepare(`INSERT INTO inquiries (created_at, service, wish_date, time_window, area, name, phone, email, message)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-        .run(now(), i.service, i.date, i.timeWindow, i.area, i.name, i.phone, i.email, i.message);
+      const r = db.prepare(`INSERT INTO inquiries (created_at, service, wish_date, time_window, frequency, area, name, phone, email, message)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        .run(now(), i.service, i.date, i.timeWindow, i.frequency ?? null, i.area, i.name, i.phone, i.email, i.message);
       return Number(r.lastInsertRowid);
     },
     listInquiries: () => db.prepare('SELECT * FROM inquiries ORDER BY id DESC').all(),

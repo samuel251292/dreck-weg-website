@@ -1,5 +1,7 @@
 // Linien-Icons (24 × 24, Strichstärke über CSS). Dekorativ → aria-hidden.
 const P = {
+  repeat: '<path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="M7 21.5 3.5 18 7 14.5"/><path d="M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/>',
+  star4: '<path d="M12 2.5c.6 4.7 2.4 7.6 7.5 9.5-5.1 1.9-6.9 4.8-7.5 9.5-.6-4.7-2.4-7.6-7.5-9.5 5.1-1.9 6.9-4.8 7.5-9.5Z"/>',
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',

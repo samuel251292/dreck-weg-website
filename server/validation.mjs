@@ -17,11 +17,13 @@ export function validateInquiry(body, site) {
   const errors = {};
   const serviceIds = site.services.map((s) => s.id);
   const timeValues = site.form.timeWindows.map((t) => t.value);
+  const freqValues = (site.form.frequencies || []).map((f) => f.value);
 
   const v = {
     service: clean(body.service),
     date: clean(body.date),
     timeWindow: clean(body.timeWindow),
+    frequency: clean(body.frequency),
     area: clean(body.area),
     name: clean(body.name),
     phone: clean(body.phone),
@@ -43,6 +45,9 @@ export function validateInquiry(body, site) {
 
   if (v.timeWindow && !timeValues.includes(v.timeWindow)) errors.timeWindow = 'Bitte wählen Sie eine gültige Uhrzeit.';
   if (!v.timeWindow) v.timeWindow = null;
+
+  if (v.frequency && !freqValues.includes(v.frequency)) errors.frequency = 'Bitte wählen Sie einen gültigen Rhythmus.';
+  if (!v.frequency) v.frequency = null;
 
   if (v.area.length > 60) errors.area = 'Bitte kürzer angeben (max. 60 Zeichen).';
   if (!v.area) v.area = null;

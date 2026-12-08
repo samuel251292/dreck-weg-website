@@ -6,8 +6,9 @@ import { esc } from './util.mjs';
 export function renderAdmin(site) {
   const services = Object.fromEntries(site.services.map((s) => [s.id, s.title]));
   const times = Object.fromEntries(site.form.timeWindows.map((t) => [t.value, t.label]));
+  const freqs = Object.fromEntries((site.form.frequencies || []).map((f) => [f.value, f.label]));
   return `${head(site, { title: `Betreiberbereich – ${site.site.name}`, description: 'Betreiberbereich', path: '/admin/', noindex: true, scripts: ['/assets/js/admin.js'] })}
-<body class="admin" data-services="${esc(JSON.stringify(services))}" data-times="${esc(JSON.stringify(times))}">
+<body class="admin" data-services="${esc(JSON.stringify(services))}" data-times="${esc(JSON.stringify(times))}" data-freqs="${esc(JSON.stringify(freqs))}">
 <header class="admin__bar">
   <div class="container admin__bar-inner">
     <a class="brand" href="/">${logo(site)}</a>

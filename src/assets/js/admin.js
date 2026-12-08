@@ -6,6 +6,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const SERVICES = JSON.parse(document.body.dataset.services || '{}');
   const TIMES = JSON.parse(document.body.dataset.times || '{}');
+  const FREQS = JSON.parse(document.body.dataset.freqs || '{}');
   const loginView = $('[data-login-view]');
   const appView = $('[data-app-view]');
   const logoutBtn = $('[data-logout]');
@@ -100,6 +101,7 @@
         ['Leistung', SERVICES[i.service] || i.service],
         ['Wunschtermin', i.wish_date ? fmtDate(i.wish_date) : '–'],
         ['Uhrzeit', TIMES[i.time_window] || '–'],
+        ['Rhythmus', FREQS[i.frequency] || '–'],
         ['Fläche/Umfang', i.area || '–'],
         ['Telefon', el('a', { href: `tel:${i.phone.replace(/[^\d+]/g, '')}` }, i.phone)],
         ['E-Mail', el('a', { href: `mailto:${i.email}` }, i.email)],
