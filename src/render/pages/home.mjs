@@ -2,7 +2,7 @@
 import { esc, waHref } from '../util.mjs';
 import { icon } from '../icons.mjs';
 import { page, inquiryPath } from '../components/shell.mjs';
-import { picture, kicker, badgeRow, wave, sectionHead, serviceRow, factsBar, beforeAfter, benefitGrid, reviewsBlock, faqList, faqLd, steps } from '../components/ui.mjs';
+import { picture, kicker, badgeRow, wave, sectionHead, serviceRow, factsBar, beforeAfterSlider, benefitGrid, reviewsBlock, faqList, faqLd, steps } from '../components/ui.mjs';
 import { inquiryForm } from '../components/forms.mjs';
 
 // „Sauberkeit bis ins Detail.“ → letztes Wort als Akzent
@@ -48,9 +48,9 @@ function difference(site) {
     <div class="diff__text" data-reveal>
       <span class="rule" aria-hidden="true"></span>
       <h2 id="diff-title">Der Unterschied ist <em class="accent">sichtbar.</em></h2>
-      <p>Ziehen Sie den Regler, um zu sehen, was eine gründliche Reinigung bewirken kann.</p>
+      <p>Ziehen Sie den Regler, um zu sehen, was eine gründliche Reinigung bewirken kann.${site.beforeAfter.items.length > 1 ? ' Mit den Pfeilen wechseln Sie zum nächsten Projekt.' : ''}</p>
     </div>
-    <div data-reveal data-reveal-delay="1">${beforeAfter(site)}</div>
+    <div data-reveal data-reveal-delay="1">${beforeAfterSlider(site)}</div>
   </div>
 </section>`;
 }

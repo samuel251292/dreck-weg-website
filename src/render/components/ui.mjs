@@ -180,6 +180,21 @@ export function beforeAfter(site, item = site.beforeAfter.items[0]) {
   </figure>`;
 }
 
+// Mehrere Vorher-Nachher-Projekte als Slider: Wechsel mit Pfeilen, Punkten oder Wischen
+// unter dem Bild (auf dem Bild selbst verschiebt man die Trennlinie). Ein Projekt → einzelner Regler.
+export function beforeAfterSlider(site) {
+  const items = site.beforeAfter.items;
+  if (items.length < 2) return beforeAfter(site);
+  return `<div class="baslider" data-carousel>
+    <ul class="baslider__track" data-track aria-label="Vorher-Nachher-Projekte">${items.map((it, i) => `<li aria-label="Projekt ${i + 1} von ${items.length}">${beforeAfter(site, it)}</li>`).join('')}</ul>
+    <div class="srow__controls">
+      <button class="icon-btn" type="button" data-prev aria-label="Vorheriges Projekt">${icon('arrowLeft')}</button>
+      <div class="dots" data-dots>${items.map((_, i) => `<span class="dots__dot"${i === 0 ? ' data-active' : ''}></span>`).join('')}</div>
+      <button class="icon-btn" type="button" data-next aria-label="Nächstes Projekt">${icon('arrowRight')}</button>
+    </div>
+  </div>`;
+}
+
 /* ---------- Bewertungen (nur echte, freigegebene) ---------- */
 export function reviewsBlock(site, { titleId = 'reviews-title', title = 'Das sagen unsere <span class="accent">Kunden.</span>' } = {}) {
   return `<section class="section reviews-band" aria-labelledby="${titleId}">
