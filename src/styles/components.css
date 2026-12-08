@@ -375,6 +375,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .footer__grid { display: grid; gap: var(--s4); padding-bottom: var(--s5); }
 .footer__brand p { margin-top: 16px; max-width: 34ch; font-size: var(--fs-sm); }
 .footer__title { font-family: var(--font-head); font-size: 1rem; color: var(--white); margin-bottom: 14px; }
+.footer__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.footer__toggle .icon { width: 20px; height: 20px; color: var(--cyan); transition: transform var(--t-fast) var(--ease); }
+.footer__toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+.footer__toggle:disabled { cursor: default; }
+.footer__toggle:disabled .icon { display: none; }
+/* Handy: Spalten als Akkordeon (nur mit JavaScript, sonst bleibt alles offen) */
+@media (max-width: 767px) {
+  html.js .footer__grid { gap: 0; }
+  html.js .footer__brand { padding-bottom: var(--s3); }
+  html.js [data-fold] { border-top: 1px solid color-mix(in srgb, white 14%, transparent); }
+  html.js [data-fold] .footer__title { margin: 0; }
+  html.js .footer__toggle { min-height: 56px; }
+  html.js [data-fold] .footer__list { padding-bottom: 14px; }
+  html.js [data-fold]:not(.is-open) .footer__list { display: none; }
+}
 .footer__list { display: grid; gap: 4px; }
 .footer__list a, .footer__list > li > span { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; color: var(--text-on-dark); font-size: var(--fs-sm); text-decoration: none; overflow-wrap: anywhere; }
 .footer__list a:hover { color: var(--cyan); }

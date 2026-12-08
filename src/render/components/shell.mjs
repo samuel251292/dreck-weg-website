@@ -131,6 +131,10 @@ export function header(site, { current = '/' } = {}) {
 </header>`;
 }
 
+// Footer-Spaltentitel: auf dem Handy ein Aufklapp-Button, ab Tablet eine normale Überschrift
+// (main.js deaktiviert den Button dort). Ohne JavaScript bleiben alle Listen sichtbar.
+const foldTitle = (label, id) => `<h2 class="footer__title"><button class="footer__toggle" type="button" aria-expanded="false" aria-controls="${id}" data-fold-toggle>${label}${icon('chevronDown')}</button></h2>`;
+
 export function footer(site) {
   const c = site.contact;
   const a = c.address;
@@ -145,17 +149,17 @@ export function footer(site) {
       <p>Ihr Partner für professionelle Reinigung in ${esc(c.serviceArea)} – für Privat und Gewerbe.</p>
       ${social}
     </div>
-    <div class="footer__col">
-      <h2 class="footer__title">Navigation</h2>
-      <ul class="footer__list">${site.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}<li><a href="${inquiryPath()}">Angebot anfragen</a></li></ul>
+    <div class="footer__col" data-fold>
+      ${foldTitle('Navigation', 'f-nav')}
+      <ul class="footer__list" id="f-nav">${site.nav.map((n) => `<li><a href="${n.href}">${esc(n.label)}</a></li>`).join('')}<li><a href="${inquiryPath()}">Angebot anfragen</a></li></ul>
     </div>
-    <div class="footer__col">
-      <h2 class="footer__title">Leistungen</h2>
-      <ul class="footer__list">${site.services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.title)}</a></li>`).join('')}</ul>
+    <div class="footer__col" data-fold>
+      ${foldTitle('Leistungen', 'f-services')}
+      <ul class="footer__list" id="f-services">${site.services.map((s) => `<li><a href="${servicePath(s)}">${esc(s.title)}</a></li>`).join('')}</ul>
     </div>
-    <div class="footer__col">
-      <h2 class="footer__title">Kontakt</h2>
-      <ul class="footer__list footer__list--icons">
+    <div class="footer__col" data-fold>
+      ${foldTitle('Kontakt', 'f-contact')}
+      <ul class="footer__list footer__list--icons" id="f-contact">
         <li><a href="${telHref(c.phone)}">${icon('phone')}<span>${esc(c.phone)}</span></a></li>
         <li><a href="${waHref(c.whatsapp, c.whatsappMessage)}" target="_blank" rel="noopener">${icon('whatsapp')}<span>WhatsApp</span></a></li>
         <li><a href="${mailHref(c.email)}">${icon('mail')}<span>${esc(c.email)}</span></a></li>
