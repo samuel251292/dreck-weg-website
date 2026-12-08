@@ -103,6 +103,8 @@
 .refs { display: grid; gap: 20px; }
 .refs__list { display: grid; gap: 20px; }
 .refs__list .ph { border-radius: var(--r-lg); }
+.refs-grid { display: grid; gap: var(--s6); margin: 0; padding: 0; list-style: none; }
+.refs-grid > li:only-child { grid-column: 1 / -1; justify-self: center; width: 100%; max-width: 860px; }
 
 /* ---------- Rechtliches ---------- */
 .legal-hero { background: var(--navy); padding: var(--s6) 0 var(--s5); }
@@ -156,5 +158,6 @@
   .clist--cards { grid-template-columns: repeat(4, 1fr); }
   .clist--cards > li > a, .clist--cards > li > .clist__static { flex-direction: column; align-items: flex-start; }
   .refs { grid-template-columns: 1.5fr 1fr; align-items: start; }
+  .refs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .refs__list { grid-template-columns: 1fr; }
 }

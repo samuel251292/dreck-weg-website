@@ -42,7 +42,7 @@ const MAX_BODY = 16 * 1024;
 const sha256 = (s) => createHash('sha256').update(String(s)).digest();
 const sha256hex = (s) => createHash('sha256').update(String(s)).digest('hex');
 
-export function createHandler({ site, store, adminPassword = '', production = false, trustProxy = false, distDir = null }) {
+export function createHandler({ site, store, adminPassword = '', production = false, trustProxy = false, distDir = null, notify = null }) {
   const adminEnabled = typeof adminPassword === 'string' && adminPassword.length >= 12;
   const adminHash = adminEnabled ? sha256(adminPassword) : null;
 
@@ -114,6 +114,18 @@ export function createHandler({ site, store, adminPassword = '', production = fa
     try { return new URL(origin).host === host; } catch { return false; }
   };
 
+  // Link zum Betreiberbereich für E-Mails – aus der aufgerufenen Adresse abgeleitet.
+  const adminUrl = (req) => {
+    const host = (trustProxy && req.headers['x-forwarded-host']) || req.headers.host || '';
+    const proto = (trustProxy && req.headers['x-forwarded-proto']) || (production ? 'https' : 'http');
+    return /^[a-z0-9.-]+(:\d+)?$/i.test(host) ? `${proto}://${host}/admin/` : `${site.site.url}/admin/`;
+  };
+  // Benachrichtigung abwarten (Vercel beendet die Funktion nach der Antwort), Fehler nie weiterreichen.
+  const sendNotice = async (type, data, req) => {
+    if (!notify) return;
+    try { await notify(type, data, { adminUrl: adminUrl(req) }); } catch { /* bereits protokolliert */ }
+  };
+
   const cookie = (value, maxAgeSec) =>
     `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAgeSec}${production ? '; Secure' : ''}`;
 
@@ -132,6 +144,7 @@ export function createHandler({ site, store, adminPassword = '', production = fa
       const result = validateInquiry(body, site);
       if (!result.ok) return send(res, 422, { error: 'Bitte prüfen Sie die markierten Felder.', fields: result.errors });
       await store.addInquiry(result.value);
+      await sendNotice('inquiry', result.value, req);
       return send(res, 201, { ok: true });
     }
 
@@ -146,6 +159,7 @@ export function createHandler({ site, store, adminPassword = '', production = fa
       const result = validateReview(body, site);
       if (!result.ok) return send(res, 422, { error: 'Bitte prüfen Sie die markierten Felder.', fields: result.errors });
       await store.addReview(result.value);
+      await sendNotice('review', result.value, req);
       return send(res, 201, { ok: true });
     }
 
