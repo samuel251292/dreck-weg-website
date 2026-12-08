@@ -91,3 +91,16 @@ test('Footer-Aufklapper verweisen auf vorhandene Listen', () => {
   assert.deepEqual(ids, ['f-nav', 'f-services', 'f-contact']);
   for (const id of ids) assert.match(html, new RegExp(`<ul class="footer__list[^"]*" id="${id}"`));
 });
+
+test('Mehrere Vorher-Nachher-Projekte erscheinen auf der Startseite als Slider', async () => {
+  const { renderHome } = await import('../src/render/pages/home.mjs');
+  const img = { src: '/assets/img/reinigung.webp', width: 1200, height: 960, alt: 'Test' };
+  const item = (caption) => ({ caption, before: img, after: img });
+  const one = renderHome({ ...site, beforeAfter: { items: [item('A')] } });
+  assert.ok(!one.includes('class="baslider"'), 'ein Projekt: kein Slider');
+  const many = renderHome({ ...site, beforeAfter: { items: [item('A'), item('B'), item('C')] } });
+  const slider = many.slice(many.indexOf('class="baslider"'));
+  assert.ok(slider.includes('data-carousel') && slider.includes('data-prev') && slider.includes('data-next'));
+  assert.equal((slider.match(/class="ba" data-ba/g) || []).length, 3);
+  assert.equal((slider.slice(0, slider.indexOf('</ul>')).match(/<li /g) || []).length, 3);
+});

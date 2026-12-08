@@ -111,3 +111,11 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 - Unter 768 px stehen die freigegebenen Bewertungen nebeneinander und lassen sich seitlich wischen
   (Scroll-Snap, die nächste Karte ist angeschnitten sichtbar). Darunter Punkte zur Orientierung, antippbar und per Tastatur bedienbar.
 - Ab 768 px unverändert als Raster (2 bzw. 3 Spalten).
+
+## Vorher-Nachher-Slider (Nachtrag)
+
+- Bei mehr als einem Projekt in `beforeAfter.items` zeigt die Startseite einen Slider (`beforeAfterSlider` in `ui.mjs`):
+  ein Projekt pro Ansicht, Wechsel mit Pfeilen, Punkten oder Wischen unterhalb des Bildes. Auf dem Bild selbst
+  verschiebt man weiterhin die Trennlinie. Nutzt das vorhandene Karussell-Skript (`data-carousel`).
+- Bei genau einem Projekt bzw. ohne Fotos bleibt der einzelne Regler. `/referenzen/` zeigt weiter alle Projekte im Raster.
+- Fix: Die Regel, die ab 1280 px die Pfeile des Leistungs-Karussells ausblendet, gilt nur noch dort.
