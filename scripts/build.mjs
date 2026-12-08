@@ -20,7 +20,7 @@ export function pageList(site) {
     { url: '/leistungen/', html: renderServices(site), sitemap: true },
     ...site.services.map((s) => ({ url: servicePath(s), html: renderServiceDetail(site, s), sitemap: true })),
     { url: '/ueber-uns/', html: renderAbout(site), sitemap: true },
-    { url: '/referenzen/', html: renderReferences(site), sitemap: site.beforeAfter.items.length > 0 }, // ohne Fotos: Platzhalter, noindex
+    { url: '/referenzen/', html: renderReferences(site), sitemap: site.beforeAfter.items.some((it) => !it.example) }, // ohne echte Auftragsfotos: noindex
     { url: '/anfrage/', html: renderInquiry(site), sitemap: true },
     { url: '/kontakt/', html: renderContact(site), sitemap: true },
     { url: '/faq/', html: renderFaq(site), sitemap: true },

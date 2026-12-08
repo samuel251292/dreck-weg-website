@@ -166,7 +166,8 @@ export function beforeAfter(site, item = site.beforeAfter.items[0]) {
   const img = (x) => `<picture>${avifSource(x.src)}<img src="${esc(asset(x.src))}" width="${x.width}" height="${x.height}" alt="${esc(x.alt || '')}" loading="lazy" decoding="async"></picture>`;
   const before = item ? img(item.before) : windowArt(true);
   const after = item ? img(item.after) : windowArt(false);
-  const note = item ? esc(item.caption || '') : 'Platzhalter-Illustration – kein Kundenprojekt. Echte Vorher-Nachher-Fotos folgen.';
+  const note = !item ? 'Platzhalter-Illustration – kein Kundenprojekt. Echte Vorher-Nachher-Fotos folgen.'
+    : item.example ? `${esc(item.caption || '')}${item.caption ? ' · ' : ''}Beispielhafte Darstellung` : esc(item.caption || '');
   return `<figure class="ba" data-ba>
     <div class="ba__stage">
       <div class="ba__layer ba__layer--after">${after}</div>
@@ -176,7 +177,7 @@ export function beforeAfter(site, item = site.beforeAfter.items[0]) {
       <span class="ba__handle" aria-hidden="true"><span>${icon('swipe')}</span></span>
       <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Vorher-Nachher-Vergleich${item?.caption ? ` (${esc(item.caption)})` : ''}: Trennlinie verschieben" data-ba-range>
     </div>
-    ${note ? `<figcaption class="ba__note">${item ? '' : icon('info')}<span>${note}</span></figcaption>` : ''}
+    ${note ? `<figcaption class="ba__note">${!item || item.example ? icon('info') : ''}<span>${note}</span></figcaption>` : ''}
   </figure>`;
 }
 

@@ -119,3 +119,11 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
   verschiebt man weiterhin die Trennlinie. Nutzt das vorhandene Karussell-Skript (`data-carousel`).
 - Bei genau einem Projekt bzw. ohne Fotos bleibt der einzelne Regler. `/referenzen/` zeigt weiter alle Projekte im Raster.
 - Fix: Die Regel, die ab 1280 px die Pfeile des Leistungs-Karussells ausblendet, gilt nur noch dort.
+
+## Beispielbilder für Vorher-Nachher (Nachtrag)
+
+- Zwei vom Betreiber gelieferte Beispielbilder (Fenster außen, Glasfront im Büro) eingebaut. Laut Betreiber keine eigenen
+  Aufträge → `"example": true`, sichtbar gekennzeichnet als „Beispielhafte Darstellung“ (Startseite und `/referenzen/`).
+- `/referenzen/` sagt bei reinen Beispielen ausdrücklich, dass keine eigenen Aufträge gezeigt werden, und bleibt `noindex`
+  bzw. außerhalb der Sitemap, bis echte Auftragsfotos (ohne `example`) eingetragen sind.
+- Die gelieferten Nebeneinander-Collagen wurden in Vorher/Nachher geteilt; Zuschnitt 16:10, Metadaten entfernt, JPG + AVIF.

@@ -160,23 +160,28 @@ export function renderReferences(site) {
   const crumbs = crumbsFor('Referenzen', '/referenzen/');
   const items = site.beforeAfter.items;
   const has = items.length > 0;
+  const real = items.some((it) => !it.example); // echte Auftragsfotos (nicht nur Beispiele)
   return page(site, {
     title: `Referenzen – ${site.site.name}`,
     description: `Referenzprojekte von ${site.site.name} – Reinigungsservice in ${site.contact.serviceArea}.`,
     path: '/referenzen/',
     bodyClass: 'page-references',
-    noindex: !has, // Solange nur Platzhalter zu sehen sind, nicht in Suchmaschinen
+    noindex: !real, // Solange keine echten Auftragsfotos da sind, nicht in Suchmaschinen
     preload: site.site.heroImage?.src,
     ld: [breadcrumbLd(site, crumbs)],
     content: `${pageHero(site, {
       crumbs,
       title: 'Unsere <span class="accent">Referenzen</span>',
-      lead: has ? 'Ausgewählte Projekte mit echten Vorher-Nachher-Fotos. Ziehen Sie die Trennlinie, um den Unterschied zu sehen.' : 'Hier zeigen wir bald ausgewählte Projekte mit echten Vorher-Nachher-Fotos.',
+      lead: real ? 'Ausgewählte Projekte mit echten Vorher-Nachher-Fotos. Ziehen Sie die Trennlinie, um den Unterschied zu sehen.'
+        : has ? 'So kann der Unterschied aussehen. Ziehen Sie die Trennlinie, um vorher und nachher zu vergleichen.' : 'Hier zeigen wir bald ausgewählte Projekte mit echten Vorher-Nachher-Fotos.',
     })}
 <section class="section" aria-labelledby="ref-title">
   <div class="container">
     ${has
-      ? `${sectionHead({ id: 'ref-title', title: 'Vorher <span class="accent">&amp; Nachher</span>', text: 'Alle Fotos stammen aus echten Aufträgen und werden mit Zustimmung unserer Kundinnen und Kunden gezeigt.' })}
+      ? `${sectionHead({ id: 'ref-title', title: 'Vorher <span class="accent">&amp; Nachher</span>', text: real
+        ? 'Die Fotos stammen aus echten Aufträgen und werden mit Zustimmung unserer Kundinnen und Kunden gezeigt.'
+          + (items.some((it) => it.example) ? ' Als „Beispielhafte Darstellung“ markierte Bilder zeigen keinen eigenen Auftrag.' : '')
+        : 'Die folgenden Bilder sind beispielhafte Darstellungen und zeigen keine eigenen Aufträge. Echte Referenzprojekte folgen.' })}
     <ul class="refs-grid" data-reveal>${items.map((it) => `<li>${beforeAfter(site, it)}</li>`).join('')}</ul>`
       : `${sectionHead({ id: 'ref-title', title: 'Referenzprojekte <span class="accent">folgen</span>', text: 'Wir sind neu in Wien. Sobald die ersten Projekte mit Zustimmung unserer Kundinnen und Kunden dokumentiert sind, finden Sie sie hier.' })}
     <div class="refs" data-reveal>

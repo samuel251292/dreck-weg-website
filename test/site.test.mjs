@@ -55,8 +55,8 @@ test('Keine erfundenen oder Beispiel-Kontaktdaten im sichtbaren Inhalt', () => {
   assert.ok(home.includes(site.contact.email), 'echte E-Mail fehlt');
 });
 
-test('Referenzen ohne Fotos sind noindex und nicht in der Sitemap', () => {
-  const hasPhotos = site.beforeAfter.items.length > 0;
+test('Referenzen ohne echte Auftragsfotos sind noindex und nicht in der Sitemap', () => {
+  const hasPhotos = site.beforeAfter.items.some((it) => !it.example);
   assert.equal(pageList(site).find((e) => e.url === '/referenzen/').sitemap, hasPhotos);
   if (!hasPhotos) assert.match(readFileSync(fileFor('/referenzen/'), 'utf8'), /<meta name="robots" content="noindex/);
 });
@@ -103,4 +103,11 @@ test('Mehrere Vorher-Nachher-Projekte erscheinen auf der Startseite als Slider',
   assert.ok(slider.includes('data-carousel') && slider.includes('data-prev') && slider.includes('data-next'));
   assert.equal((slider.match(/class="ba" data-ba/g) || []).length, 3);
   assert.equal((slider.slice(0, slider.indexOf('</ul>')).match(/<li /g) || []).length, 3);
+});
+
+test('Beispielbilder sind sichtbar als „Beispielhafte Darstellung“ gekennzeichnet', () => {
+  const html = readFileSync(fileFor('/'), 'utf8') + readFileSync(fileFor('/referenzen/'), 'utf8');
+  for (const it of site.beforeAfter.items.filter((x) => x.example)) {
+    assert.ok(html.includes(`${it.caption} · Beispielhafte Darstellung`), it.caption);
+  }
 });
