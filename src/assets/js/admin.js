@@ -83,7 +83,7 @@
 
   function removeButton(label, question, url, done) {
     return el('button', {
-      class: 'btn btn--ghost btn--sm', type: 'button',
+      class: 'btn btn--danger btn--sm', type: 'button',
       onclick: () => { if (window.confirm(question)) act(() => api(url, { method: 'DELETE' }), done); },
     }, label);
   }
@@ -122,7 +122,7 @@
     $('[data-count-rev]').textContent = list.filter((r) => r.status === 'pending').length || '';
     if (!list.length) { wrap.append(el('p', { class: 'admin__empty' }, 'Noch keine Bewertungen eingegangen.')); return; }
     for (const r of list) {
-      const btn = (label, status, cls = 'btn--ghost') => el('button', {
+      const btn = (label, status, cls = 'btn--outline') => el('button', {
         class: `btn ${cls} btn--sm`, type: 'button',
         onclick: () => act(() => api(`/api/admin/reviews/${r.id}`, { method: 'PATCH', body: JSON.stringify({ status }) }), 'Gespeichert.'),
       }, label);

@@ -25,3 +25,8 @@
 .status--rejected { background: var(--error-bg); color: var(--error); }
 .admin__empty { padding: var(--s4); text-align: center; color: var(--text-muted); border: 1px dashed var(--line-strong); border-radius: var(--r-lg); background: var(--white); }
 @media (min-width: 768px) { .admin-card { padding: var(--s3); } }
+
+/* Löschen: deutlich sichtbar, aber vom Hauptknopf abgesetzt (Fehlerfarbe aus tokens.css) */
+.btn--danger { border-color: color-mix(in srgb, var(--error) 45%, white); color: var(--error); background: var(--white); }
+.btn--danger:hover { border-color: var(--error); background: var(--error); color: var(--white); }
+.admin-card__actions .btn--danger { margin-left: auto; }
