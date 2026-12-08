@@ -92,3 +92,16 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
   `logo-dreckweg-mb.avif` (32 KB) mit `logo-dreckweg-mb.png` als Fallback, 800×196 px. Das vorige Logo wurde entfernt.
 - Höhe: 42 px (Handy), 50 px (ab 1024 px). Im dunklen Footer steht das Logo auf einer weißen Fläche, statt es umzufärben.
 - Das Favicon ist noch das bisherige Symbol; ein Favicon aus dem Logo-Zeichen bräuchte eine eigene Freigabe.
+
+## E-Mail-Benachrichtigung und Vorher-Nachher-Fotos (Nachtrag)
+
+- Neue Anfragen und Bewertungen lösen optional eine E-Mail an den Betreiber aus (`server/notify.mjs`, Resend-HTTP-Schnittstelle,
+  ohne Pakete). Aus, solange `RESEND_API_KEY` fehlt; Versandfehler blockieren nie das Speichern der Anfrage.
+  Einrichtung im README unter „E-Mail-Benachrichtigung“.
+- `beforeAfter.items` unterstützt jetzt mehrere Projekte: Das erste erscheint auf der Startseite, alle auf `/referenzen/`
+  (Raster, ab 1024 px zweispaltig, einzelnes Projekt mittig). Sobald mindestens ein echtes Projekt eingetragen ist,
+  ist `/referenzen/` nicht mehr `noindex` und steht in der Sitemap. Ohne Fotos bleibt die gekennzeichnete Illustration.
+- Neues Hilfsprogramm `npm run vorher-nachher` (macOS/sips): Zuschnitt 16:10, max. 1600 px, Metadaten (GPS) entfernt,
+  JPG + AVIF, Eintrag in `content/site.json`.
+- Tests: `test/notify.test.mjs` (Inhalt, Maskierung, Antwortadresse, Fehlertoleranz, Spam wird nicht gemeldet) und
+  Prüfung, dass alle Vorher-Nachher-Einträge vollständig sind und die Bilder existieren.

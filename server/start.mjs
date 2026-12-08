@@ -11,7 +11,7 @@ if (!existsSync(path.join(distDir, 'index.html'))) {
 }
 
 const port = Number(process.env.PORT) || 3000;
-const { server, adminEnabled } = await createApp({
+const { server, adminEnabled, notifyEnabled } = await createApp({
   distDir,
   databaseUrl: process.env.DATABASE_URL || '',
   dataDir: path.resolve(ROOT, process.env.DATA_DIR || 'data'),
@@ -22,6 +22,7 @@ const { server, adminEnabled } = await createApp({
 
 server.listen(port, () => {
   console.log(`Dreck Weg läuft auf http://localhost:${port}`);
+  if (!notifyEnabled) console.log('Hinweis: E-Mail-Benachrichtigung aus – RESEND_API_KEY in .env setzen.');
   if (!adminEnabled) console.log('Hinweis: Betreiberbereich deaktiviert – ADMIN_PASSWORD (mind. 12 Zeichen) in .env setzen.');
 });
 

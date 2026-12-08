@@ -3,6 +3,7 @@
 import { createHandler } from '../server/handler.mjs';
 import { openNeon } from '../server/neon.mjs';
 import { loadSite } from '../server/content.mjs';
+import { createNotifier } from '../server/notify.mjs';
 
 const databaseUrl = process.env.DATABASE_URL || process.env.POSTGRES_URL || '';
 
@@ -10,12 +11,14 @@ let handler = null;
 function getHandler() {
   if (handler) return handler;
   if (!databaseUrl) return null;
+  const site = loadSite();
   handler = createHandler({
-    site: loadSite(),
+    site,
     store: openNeon(databaseUrl),
     adminPassword: process.env.ADMIN_PASSWORD || '',
     production: true,
     trustProxy: true, // Vercel setzt x-forwarded-for zuverlässig
+    notify: createNotifier({ site, apiKey: process.env.RESEND_API_KEY, to: process.env.NOTIFY_EMAIL, from: process.env.NOTIFY_FROM }),
   });
   return handler;
 }

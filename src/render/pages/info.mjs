@@ -158,26 +158,31 @@ ${ctaBanner(site)}`,
 
 export function renderReferences(site) {
   const crumbs = crumbsFor('Referenzen', '/referenzen/');
+  const items = site.beforeAfter.items;
+  const has = items.length > 0;
   return page(site, {
     title: `Referenzen – ${site.site.name}`,
     description: `Referenzprojekte von ${site.site.name} – Reinigungsservice in ${site.contact.serviceArea}.`,
     path: '/referenzen/',
     bodyClass: 'page-references',
-    noindex: true,
+    noindex: !has, // Solange nur Platzhalter zu sehen sind, nicht in Suchmaschinen
     preload: site.site.heroImage?.src,
     ld: [breadcrumbLd(site, crumbs)],
     content: `${pageHero(site, {
       crumbs,
       title: 'Unsere <span class="accent">Referenzen</span>',
-      lead: 'Hier zeigen wir bald ausgewählte Projekte mit echten Vorher-Nachher-Fotos.',
+      lead: has ? 'Ausgewählte Projekte mit echten Vorher-Nachher-Fotos. Ziehen Sie die Trennlinie, um den Unterschied zu sehen.' : 'Hier zeigen wir bald ausgewählte Projekte mit echten Vorher-Nachher-Fotos.',
     })}
 <section class="section" aria-labelledby="ref-title">
   <div class="container">
-    ${sectionHead({ id: 'ref-title', title: 'Referenzprojekte <span class="accent">folgen</span>', text: 'Wir sind neu in Wien. Sobald die ersten Projekte mit Zustimmung unserer Kundinnen und Kunden dokumentiert sind, finden Sie sie hier.' })}
+    ${has
+      ? `${sectionHead({ id: 'ref-title', title: 'Vorher <span class="accent">&amp; Nachher</span>', text: 'Alle Fotos stammen aus echten Aufträgen und werden mit Zustimmung unserer Kundinnen und Kunden gezeigt.' })}
+    <ul class="refs-grid" data-reveal>${items.map((it) => `<li>${beforeAfter(site, it)}</li>`).join('')}</ul>`
+      : `${sectionHead({ id: 'ref-title', title: 'Referenzprojekte <span class="accent">folgen</span>', text: 'Wir sind neu in Wien. Sobald die ersten Projekte mit Zustimmung unserer Kundinnen und Kunden dokumentiert sind, finden Sie sie hier.' })}
     <div class="refs" data-reveal>
       <div>${beforeAfter(site)}</div>
       <ul class="refs__list">${[1, 2].map(() => `<li>${placeholder({ iconName: 'image', label: 'Platzhalter – Referenzprojekt folgt' })}</li>`).join('')}</ul>
-    </div>
+    </div>`}
   </div>
 </section>
 ${ctaBanner(site)}`,

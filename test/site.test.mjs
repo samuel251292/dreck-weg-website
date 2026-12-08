@@ -6,6 +6,7 @@ import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build, pageList } from '../scripts/build.mjs';
+import { hasAsset } from '../src/render/assets.mjs';
 
 const site = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8'));
 const out = path.join(mkdtempSync(path.join(tmpdir(), 'dreckweg-site-')), 'dist');
@@ -54,9 +55,20 @@ test('Keine erfundenen oder Beispiel-Kontaktdaten im sichtbaren Inhalt', () => {
   assert.ok(home.includes(site.contact.email), 'echte E-Mail fehlt');
 });
 
-test('Referenzen-Platzhalter ist noindex und nicht für die Sitemap vorgesehen', () => {
-  assert.match(readFileSync(fileFor('/referenzen/'), 'utf8'), /<meta name="robots" content="noindex/);
-  assert.equal(pageList(site).find((e) => e.url === '/referenzen/').sitemap, false);
+test('Referenzen ohne Fotos sind noindex und nicht in der Sitemap', () => {
+  const hasPhotos = site.beforeAfter.items.length > 0;
+  assert.equal(pageList(site).find((e) => e.url === '/referenzen/').sitemap, hasPhotos);
+  if (!hasPhotos) assert.match(readFileSync(fileFor('/referenzen/'), 'utf8'), /<meta name="robots" content="noindex/);
+});
+
+test('Vorher-Nachher-Einträge sind vollständig und die Bilder vorhanden', () => {
+  for (const it of site.beforeAfter.items) {
+    assert.ok(it.caption, 'Beschriftung fehlt');
+    for (const img of [it.before, it.after]) {
+      assert.ok(img.src && img.width > 0 && img.height > 0 && img.alt, `unvollständig: ${JSON.stringify(img)}`);
+      assert.ok(hasAsset(img.src), `Bild fehlt: ${img.src}`);
+    }
+  }
 });
 
 test('Leistungsseiten enthalten strukturierte Daten und Anfrage-Link mit Vorauswahl', () => {

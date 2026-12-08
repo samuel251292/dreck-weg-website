@@ -33,7 +33,29 @@ Betreiberbereich: `/admin/` – Anfragen ansehen, Status setzen, löschen; Bewer
 - **Formularoptionen** (Uhrzeitfenster, Hinweistexte)
 - **Bilder:** pro Leistung `image` (siehe `_services_image_hinweis`); `symbolic: true` markiert ein
   Symbolbild nur intern (kein sichtbarer Hinweis). Bilddateien nach `src/assets/images/`.
-- **Vorher-Nachher:** `beforeAfter.items` – solange leer, wird eine gekennzeichnete Illustration gezeigt.
+- **Vorher-Nachher:** `beforeAfter.items` – solange leer, wird eine gekennzeichnete Illustration gezeigt
+  (Anleitung siehe unten).
+
+### Vorher-Nachher-Fotos hinzufügen
+
+Am einfachsten: die zwei Fotos (vorher und nachher, möglichst gleicher Blickwinkel) im Chat an Claude
+schicken, mit kurzer Beschriftung – Claude bereitet sie auf und öffnet einen Pull Request.
+
+Selbst am Mac:
+
+```bash
+npm run vorher-nachher -- ~/Desktop/vorher.jpg ~/Desktop/nachher.jpg "Küche nach Renovierung, Wien 1170"
+```
+
+Das Hilfsprogramm (`scripts/vorher-nachher.mjs`) schneidet beide Fotos mittig auf 16:10 zu, verkleinert sie
+auf max. 1600 px Breite, **entfernt alle Metadaten (auch den GPS-Standort)**, legt JPG + AVIF in
+`src/assets/img/referenzen/` ab und trägt das Projekt vorne in `beforeAfter.items` ein. Das erste Projekt
+erscheint auf der Startseite, alle Projekte auf `/referenzen/` (die Seite wird dann auch für Suchmaschinen
+freigegeben). Falsch gedrehte Fotos: `--drehen-vorher 90` bzw. `--drehen-nachher 90` anhängen. Reihenfolge
+oder Beschriftung lassen sich danach direkt in `content/site.json` ändern.
+
+Wichtig: nur echte Fotos aus eigenen Aufträgen, mit Zustimmung der Kundschaft; keine Personen,
+Hausnummern, Namensschilder oder Dokumente im Bild.
 
 Nach Änderungen: `npm run build` (im Dev-Modus automatisch).
 
@@ -51,11 +73,13 @@ src/assets/fonts/        Inter & Montserrat (selbst gehostet, SIL OFL)
 src/assets/js/main.js    Navigation, Dropdown, Karussell, Vorher-Nachher-Regler, Formulare, Bewertungen, Parallax, „Nach oben“
 src/assets/js/admin.js   Betreiberbereich
 server/handler.mjs       API und Auslieferung (gemeinsam für lokal und Vercel)
+server/notify.mjs        E-Mail-Benachrichtigung über Resend (optional)
 server/db.mjs            Speicherung lokal in SQLite (node:sqlite)
 server/neon.mjs          Speicherung online in Neon/Postgres (HTTP, ohne Pakete)
 api/handler.mjs          Vercel-Funktion für /api/*
 vercel.json              Vercel: Build, Weiterleitung /api/*, Sicherheitsheader
 scripts/build.mjs        Produktions-Build → dist/
+scripts/vorher-nachher.mjs  Vorher-Nachher-Fotos aufbereiten und eintragen (macOS)
 test/                    API-, Seiten- und Vercel-Tests (node:test)
 data/                    Datenbank (nicht im Repository, nicht öffentlich ausgeliefert)
 ```
@@ -68,6 +92,24 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 - In Vercel unter Settings → Environment Variables `ADMIN_PASSWORD` (mind. 12 Zeichen) setzen, sonst ist der Betreiberbereich deaktiviert.
 - Ohne verbundene Datenbank antworten Formulare mit einem Hinweis, Telefon und WhatsApp funktionieren weiter.
 - Tests gegen eine leere Neon-Testdatenbank: `TEST_DATABASE_URL=… npm test`.
+
+### E-Mail-Benachrichtigung bei neuen Anfragen
+
+Bei jeder neuen Anfrage (und jeder neuen Bewertung) kann eine E-Mail an den Betreiber gehen. Versand über
+[Resend](https://resend.com) (kostenloser Tarif: 100 E-Mails pro Tag), ohne zusätzliche Pakete (`server/notify.mjs`).
+
+1. Bei Resend ein Konto anlegen – am besten mit der Adresse, an die die Benachrichtigungen gehen sollen.
+2. In Resend unter „API Keys“ einen Schlüssel erstellen (Berechtigung „Sending access“ genügt).
+3. In Vercel → Projekt → Settings → Environment Variables eintragen und danach neu deployen:
+   - `RESEND_API_KEY` = der Schlüssel (als „Sensitive“)
+   - optional `NOTIFY_EMAIL` = Empfänger (mehrere mit Komma). Leer = `contact.email` aus `content/site.json`.
+   - optional `NOTIFY_FROM` = Absender, z. B. `Dreck Weg MB <anfragen@dreckweg.at>`. Leer = Testabsender
+     `onboarding@resend.dev`, der **nur an die eigene Resend-Konto-Adresse** zustellen darf. Für andere
+     Empfänger die eigene Domain in Resend bestätigen.
+
+Die E-Mail enthält alle Angaben der Anfrage und einen Link zum Betreiberbereich; „Antworten“ schreibt direkt
+an die Kundin bzw. den Kunden. Ohne `RESEND_API_KEY` ist die Funktion einfach aus. Klappt der Versand nicht,
+wird die Anfrage trotzdem gespeichert (Fehler stehen nur in den Vercel-Logs, ohne Formulardaten).
 
 ## Sicherheit & Datenschutz (technisch umgesetzt)
 
@@ -84,7 +126,8 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 - [ ] Endgültige Telefonnummer, WhatsApp, E-Mail (z. B. office@dreckweg.at), Adresse
 - [ ] Wochentage der Erreichbarkeit bestätigen (`contact.days`)
 - [ ] **Impressum und Datenschutzerklärung** durch geprüfte Texte ersetzen (`src/render/pages/legal.mjs`)
-- [ ] E-Mail-Benachrichtigung bei neuen Anfragen (noch nicht umgesetzt – Anfragen nur im Betreiberbereich sichtbar)
+- [x] E-Mail-Benachrichtigung eingebaut – aktiv, sobald `RESEND_API_KEY` in Vercel gesetzt ist (siehe oben)
+- [ ] Datenschutzerklärung: Resend als Auftragsverarbeiter für Benachrichtigungs-E-Mails ergänzen
 - [ ] Backup der Datenbank (`data/`) und Löschfristen festlegen
 - [x] Logo „Dreck Weg MB“ eingebaut (`src/assets/img/logo-dreckweg-mb.*`, Original `logo-dreckweg-mb-original.webp`)
 - [ ] Favicon aus dem neuen Logo-Zeichen (nach Freigabe)
