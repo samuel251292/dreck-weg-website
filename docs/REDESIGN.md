@@ -136,3 +136,10 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 - Fehler behoben: Bei ungerader Bildhöhe erzeugt `sips` AVIF-Dateien, die Chrome nicht anzeigt – das Vorher-Bild war
   dann unsichtbar und man sah zweimal „Nachher“. Das Hilfsprogramm schneidet jetzt immer auf gerade Maße zu; ein Test prüft das.
 - Maximalbreite der Vorher-Nachher-Bilder von 1600 auf 1200 px gesenkt (angezeigt werden höchstens ca. 860 px) – etwa halbe Ladegröße.
+
+## Bewertungen auf allen Geräten wischbar (Nachtrag)
+
+- Bewertungen sind jetzt überall seitlich durchblätterbar (Wischen, Pfeile, Punkte): Handy 1 pro Ansicht,
+  Tablet bis 4 (2 × 2), Desktop bis 6 (3 × 2). Bei bis zu 3 Bewertungen nur eine Reihe.
+- Geladen werden die 30 neuesten freigegebenen Bewertungen (vorher 6). Ab mehr als 8 Seiten zeigt die Steuerung „3 / 12“ statt Punkten.
+- Pfeile und Punkte erscheinen nur, wenn es mehr als eine Seite gibt.

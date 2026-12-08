@@ -214,7 +214,11 @@ export function reviewsBlock(site, { titleId = 'reviews-title', title = 'Das sag
           </div>
         </div>
         <ul class="reviews__list" data-reviews-list hidden></ul>
-        <div class="dots reviews__dots" data-reviews-dots hidden></div>
+        <div class="reviews__controls" data-reviews-controls hidden>
+          <button class="icon-btn" type="button" data-reviews-prev aria-label="Vorherige Bewertungen">${icon('arrowLeft')}</button>
+          <div class="dots reviews__dots" data-reviews-dots></div>
+          <button class="icon-btn" type="button" data-reviews-next aria-label="Weitere Bewertungen">${icon('arrowRight')}</button>
+        </div>
       </div>
     </div>
   </div>
