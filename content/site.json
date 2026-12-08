@@ -1,14 +1,16 @@
 {
   "_hinweis": "Zentrale Inhalts- und Konfigurationsdatei. Kontaktdaten, Leistungen, Navigation, Formularoptionen und Bilder werden nur hier gepflegt. Nach Änderungen: npm run build (bzw. dev-Server lädt automatisch neu).",
   "site": {
-    "name": "Dreck Weg",
+    "name": "Dreck Weg MB",
+    "owner": "Marat Babahanov",
+    "_owner_hinweis": "MB im Namen steht für den Inhaber Marat Babahanov. Wird im Impressum angezeigt.",
     "tagline": "Reinigungsservice Wien",
     "url": "https://dreckweg.at",
     "_url_hinweis": "Domain noch nicht bestätigt – vor Veröffentlichung prüfen.",
     "published": false,
     "_published_hinweis": "Solange false: Suchmaschinen werden per noindex/robots.txt ausgeschlossen. Erst auf true setzen, wenn Domain, Impressum, Datenschutz usw. geklärt sind.",
     "lang": "de-AT",
-    "title": "Dreck Weg – Reinigungsservice Wien | Wohnung, Büro, Baureinigung, Fenster",
+    "title": "Dreck Weg MB – Reinigungsservice Wien | Wohnung, Büro, Baureinigung, Fenster",
     "description": "Reinigungsservice in Wien: Wohnungs- und Hausreinigung, Büroreinigung, Reinigung nach Renovierung, Bauschutt-Abtransport sowie Fenster- und Fassadenreinigung. Kostenlos und unverbindlich anfragen.",
     "claim": "Sauberkeit bis ins Detail.",
     "claimAlt": "Sauber. Einfach. Dreck Weg.",
@@ -21,19 +23,19 @@
     },
     "_heroImage_hinweis": "KI-generiertes Symbolbild (siehe Ordner Dreck Weg/website/public/images/PROVENANCE.md). Durch ein eigenes Foto ersetzen. symbolic dient nur als interne Markierung (kein sichtbarer Hinweis auf der Seite).",
     "logo": {
-      "src": "/assets/img/logo-dreckweg.png",
-      "width": 760,
-      "height": 192
+      "src": "/assets/img/logo-dreckweg-mb.png",
+      "width": 800,
+      "height": 196
     },
     "heroText": "Gründliche Reinigung für Wohnungen, Häuser, Büros, Baustellen, Fenster und Fassaden in Wien – individuell geplant und unkompliziert angefragt.",
     "kicker": "Professionelle Reinigung für Privat und Gewerbe",
-    "_logo_hinweis": "Verbindliches Logo – nicht verändern. Original: src/assets/img/logo-dreckweg-original.webp (2000×667). Für die Seite nur der leere Rand zugeschnitten und verkleinert (logo-dreckweg.png + .avif). Auf dunklem Grund auf weißer Fläche zeigen, nicht umfärben."
+    "_logo_hinweis": "Verbindliches Logo „Dreck Weg MB“ – nicht verändern. Original: src/assets/img/logo-dreckweg-mb-original.webp (2000×667). Für die Seite nur der leere Rand zugeschnitten und verkleinert (logo-dreckweg-mb.png + .avif). Auf dunklem Grund auf weißer Fläche zeigen, nicht umfärben."
   },
   "contact": {
     "_hinweis": "Vorläufige Kontaktdaten – können hier jederzeit ausgetauscht werden.",
     "phone": "+43 676 7486841",
     "whatsapp": "+43 676 7486841",
-    "whatsappMessage": "Hallo Dreck Weg, ich möchte eine Reinigung anfragen.",
+    "whatsappMessage": "Hallo Dreck Weg MB, ich möchte eine Reinigung anfragen.",
     "email": "dreckweg.wien@gmail.com",
     "address": {
       "street": "Diepoldplatz 12/15",
@@ -327,7 +329,7 @@
   "_services_text_hinweis": "Texte der Leistungsdetailseiten (intro, scope) beruhen auf den bisherigen Leistungsbeschreibungen. Bitte vom Betreiber prüfen und bei Bedarf ergänzen.",
   "about": {
     "title": "Sauberkeit ist unser Anspruch.",
-    "intro": "Dreck Weg ist ein neuer Reinigungsservice in Wien – mit klarer Kommunikation, ehrlichen Angeboten und dem Anspruch, Räume spürbar sauber zu übergeben.",
+    "intro": "Dreck Weg MB ist ein neuer Reinigungsservice in Wien – mit klarer Kommunikation, ehrlichen Angeboten und dem Anspruch, Räume spürbar sauber zu übergeben.",
     "text": "Wir reinigen Wohnungen, Häuser, Büros und Geschäftslokale, sorgen nach Bau- und Renovierungsarbeiten für bezugsfertige Räume, übernehmen den Bauschutt-Abtransport und reinigen Fenster und Fassaden. Jedes Angebot erstellen wir individuell – nach Fläche, Zustand und Aufwand.",
     "_hinweis": "Firmengeschichte, Teamfotos und Namen bitte nachliefern. Bis dahin werden Platzhalter gezeigt."
   },

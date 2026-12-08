@@ -83,12 +83,12 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 4. Echte Fotos (Hero, Leistungen, Vorher-Nachher, Team) und Texte für „Über uns“.
 5. Rechtliche Prüfung von Impressum und Datenschutzerklärung.
 
-## Logo (Nachtrag)
+## Logo und Name (Nachtrag)
 
-- Verbindliches Logo unverändert eingebunden. Original: `src/assets/img/logo-dreckweg-original.webp` (2000×667).
-- Für die Website wurde nur der leere, transparente Rand zugeschnitten und das Bild verkleinert:
-  `logo-dreckweg.avif` (28 KB) mit `logo-dreckweg.png` als Fallback, 760×192 px.
-- Höhe: 42 px (Handy), 50 px (ab 1024 px). Im dunklen Footer steht das Logo auf einer weißen Fläche,
-  statt es umzufärben. Das bisherige `logo.png` wurde entfernt.
+- Firmenname jetzt **„Dreck Weg MB“** (MB = Inhaber Marat Babahanov), zentral in `content/site.json`
+  (`site.name`, `site.owner`) – wirkt auf Seitentitel, Footer, strukturierte Daten, WhatsApp-Text und Impressum.
+- Verbindliches Logo „Dreck Weg MB“ unverändert eingebunden. Original: `src/assets/img/logo-dreckweg-mb-original.webp` (2000×667).
+- Für die Website nur der leere, transparente Rand zugeschnitten und verkleinert:
+  `logo-dreckweg-mb.avif` (32 KB) mit `logo-dreckweg-mb.png` als Fallback, 800×196 px. Das vorige Logo wurde entfernt.
+- Höhe: 42 px (Handy), 50 px (ab 1024 px). Im dunklen Footer steht das Logo auf einer weißen Fläche, statt es umzufärben.
 - Das Favicon ist noch das bisherige Symbol; ein Favicon aus dem Logo-Zeichen bräuchte eine eigene Freigabe.
-

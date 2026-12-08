@@ -1,4 +1,4 @@
-# Dreck Weg – Website (Reinigungsservice Wien)
+# Dreck Weg MB – Website (Reinigungsservice Wien)
 
 Mobile-first Website (Startseite, Leistungen mit Detailseiten, Über uns, Anfrage, Kontakt, FAQ, Rechtliches) mit
 Anfrageformular, Bewertungsfunktion mit Freigabe und passwortgeschütztem Betreiberbereich.
@@ -86,7 +86,7 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 - [ ] **Impressum und Datenschutzerklärung** durch geprüfte Texte ersetzen (`src/render/pages/legal.mjs`)
 - [ ] E-Mail-Benachrichtigung bei neuen Anfragen (noch nicht umgesetzt – Anfragen nur im Betreiberbereich sichtbar)
 - [ ] Backup der Datenbank (`data/`) und Löschfristen festlegen
-- [x] Neues Logo eingebaut (`src/assets/img/logo-dreckweg.*`, Original `logo-dreckweg-original.webp`)
+- [x] Logo „Dreck Weg MB“ eingebaut (`src/assets/img/logo-dreckweg-mb.*`, Original `logo-dreckweg-mb-original.webp`)
 - [ ] Favicon aus dem neuen Logo-Zeichen (nach Freigabe)
 - [ ] Eigene Fotos statt Symbolbild einfügen (Platzhalter sind als „Platzhalter – Foto folgt“ markiert)
 - [ ] Texte und Team-Fotos für „Über uns“, echte Referenzen (Seite `/referenzen/` ist bis dahin `noindex`)

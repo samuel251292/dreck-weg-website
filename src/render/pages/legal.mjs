@@ -28,12 +28,13 @@ export function renderImpressum(site) {
     path: '/impressum.html',
     body: `<h2>Angaben zum Unternehmen</h2>
     <p>${esc(site.site.name)} – ${esc(site.site.tagline)}<br>
+    ${site.site.owner ? `Inhaber: ${esc(site.site.owner)}<br>` : ''}
     ${esc(c.address.street)}, ${esc(c.address.zip)} ${esc(c.address.city)} <em>(vorläufige Adresse)</em><br>
     Telefon: ${esc(c.phone)}<br>E-Mail: ${esc(c.email)}</p>
     <h2>Noch zu ergänzen</h2>
     <p>Folgende Angaben sind vor der Veröffentlichung vom Unternehmen bereitzustellen und rechtlich prüfen zu lassen (u. a. nach § 5 E-Commerce-Gesetz, § 14 UGB und § 25 Mediengesetz):</p>
     <ul>
-      <li>vollständiger Name bzw. Firmenwortlaut und Rechtsform</li>
+      <li>genauer Firmenwortlaut und Rechtsform (z. B. Einzelunternehmen)</li>
       <li>Unternehmensgegenstand</li>
       <li>Firmenbuchnummer und Firmenbuchgericht (falls eingetragen)</li>
       <li>UID-Nummer (falls vorhanden)</li>
