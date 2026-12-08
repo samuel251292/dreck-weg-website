@@ -120,3 +120,14 @@ test('Bewertungen haben Blätter-Steuerung (Pfeile und Punkte)', () => {
     assert.ok(html.includes(attr), attr);
   }
 });
+
+test('Leistungsfotos: Dateien vorhanden, Alt-Text gesetzt, auf Startseite eingebunden', () => {
+  const home = readFileSync(path.join(out, 'index.html'), 'utf8');
+  for (const s of site.services) {
+    if (!s.image) continue;
+    assert.ok(hasAsset(s.image.src), `Bild fehlt: ${s.image.src}`);
+    assert.ok(s.image.alt && s.image.alt.length > 5, `Alt-Text fehlt: ${s.id}`);
+    assert.equal(s.image.width % 2 + s.image.height % 2, 0, `ungerade Bildmaße: ${s.id}`);
+    assert.ok(home.includes(path.basename(s.image.src, path.extname(s.image.src))), `nicht eingebunden: ${s.id}`);
+  }
+});
