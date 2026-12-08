@@ -32,7 +32,8 @@ Betreiberbereich: `/admin/` – Anfragen ansehen, Status setzen, löschen; Bewer
 - **Navigation, rechtliche Links, Social-Media-Links** (leer = im Footer ausgeblendet)
 - **Formularoptionen** (Uhrzeitfenster, Hinweistexte)
 - **Bilder:** pro Leistung `image` (siehe `_services_image_hinweis`); `symbolic: true` markiert ein
-  Symbolbild nur intern (kein sichtbarer Hinweis). Bilddateien nach `src/assets/images/`.
+  Symbolbild nur intern (kein sichtbarer Hinweis). Fotos liegen in `src/assets/img/leistungen/`
+  (JPG + AVIF, 1200 × 750); zum Tauschen einfach die Datei gleichen Namens ersetzen.
 - **Vorher-Nachher:** `beforeAfter.items` – solange leer, wird eine gekennzeichnete Illustration gezeigt
   (Anleitung siehe unten).
 

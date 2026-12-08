@@ -80,7 +80,13 @@
       "icon": "home",
       "title": "Wohnungs- & Hausreinigung",
       "text": "Gründliche Reinigung von Wohnungen und Häusern – der Umfang wird individuell mit Ihnen vereinbart.",
-      "image": null,
+      "image": {
+        "src": "/assets/img/leistungen/wohnung.jpg",
+        "width": 1200,
+        "height": 750,
+        "alt": "Helles, aufgeräumtes Wohnzimmer mit offener Küche und Holzboden",
+        "symbolic": true
+      },
       "short": "Gründlich und individuell vereinbart.",
       "intro": "Ob regelmäßige Pflege oder einmalige Grundreinigung: Wir reinigen Wohnungen und Häuser in Wien gründlich und so, wie es mit Ihnen vereinbart ist.",
       "scope": [
@@ -97,7 +103,13 @@
       "icon": "briefcase",
       "title": "Büro- & Geschäftsreinigung",
       "text": "Für Büros, Geschäftslokale, Eingangsbereiche, Stiegenhäuser und gemeinschaftlich genutzte Flächen.",
-      "image": null,
+      "image": {
+        "src": "/assets/img/leistungen/buero.jpg",
+        "width": 1200,
+        "height": 750,
+        "alt": "Hände in blauen Einweghandschuhen reinigen einen Schreibtisch mit Tuch und Sprühflasche",
+        "symbolic": true
+      },
       "short": "Für Büros, Geschäftslokale und Allgemeinflächen.",
       "intro": "Ein gepflegter Arbeitsplatz und ein sauberer Eingangsbereich machen einen guten Eindruck – bei Ihrem Team und Ihren Kundinnen und Kunden.",
       "scope": [
@@ -114,7 +126,13 @@
       "icon": "layers",
       "title": "Reinigung nach Bau & Renovierung",
       "text": "Entfernung von Staub, Schmutz und Rückständen nach Renovierung, Sanierung, Umbau oder Bauarbeiten.",
-      "image": null,
+      "image": {
+        "src": "/assets/img/leistungen/bau.jpg",
+        "width": 1200,
+        "height": 750,
+        "alt": "Raum während der Renovierung mit Baustaub, Kübeln und Betonmischer",
+        "symbolic": true
+      },
       "short": "Nach Renovierung, Sanierung und Umbau.",
       "intro": "Nach Bau- und Renovierungsarbeiten bleiben Staub, Schmutz und Rückstände. Wir sorgen dafür, dass Ihre Räume wieder bezugsfertig werden.",
       "scope": [
@@ -131,7 +149,13 @@
       "icon": "truck",
       "title": "Bauschutt-Abtransport",
       "text": "Abtransport und Entsorgung von Bauschutt und Rückständen – Art und Umfang klären wir vorab individuell.",
-      "image": null,
+      "image": {
+        "src": "/assets/img/leistungen/bauschutt.jpg",
+        "width": 1200,
+        "height": 750,
+        "alt": "Container-Lkw kippt Bauschutt und Sperrmüll ab",
+        "symbolic": true
+      },
       "short": "Abtransport und Entsorgung aus einer Hand.",
       "intro": "Wir übernehmen den Abtransport und die Entsorgung von Bauschutt und Rückständen. Art und Umfang klären wir vorab gemeinsam mit Ihnen.",
       "scope": [
@@ -148,7 +172,13 @@
       "icon": "window",
       "title": "Fenster- & Fassadenreinigung",
       "text": "Fenster, Glasflächen, Schaufenster und ausgewählte Fassadenflächen – Zugänglichkeit prüfen wir vorab.",
-      "image": null,
+      "image": {
+        "src": "/assets/img/leistungen/fenster.jpg",
+        "width": 1200,
+        "height": 750,
+        "alt": "Fensterreiniger auf einer Hebebühne reinigen eine große Glasfassade",
+        "symbolic": true
+      },
       "short": "Fenster, Glasflächen und Fassaden.",
       "intro": "Saubere Fenster und Glasflächen lassen Räume heller wirken. Wir reinigen Fenster, Schaufenster und ausgewählte Fassadenflächen.",
       "scope": [
@@ -160,7 +190,7 @@
       "frequency": "monatlich"
     }
   ],
-  "_services_image_hinweis": "image: null zeigt eine gestaltete Bildfläche ohne Foto. Für ein Foto z. B. { \"src\": \"/assets/images/wohnung.webp\", \"width\": 800, \"height\": 600, \"alt\": \"Helles, aufgeräumtes Wohnzimmer\", \"symbolic\": true } eintragen. symbolic: true markiert intern ein Symbolbild (ohne sichtbaren Hinweis).",
+  "_services_image_hinweis": "Fotos liegen in src/assets/img/leistungen/ (JPG + AVIF, 1200 × 750, 16:10). Zum Tauschen Datei gleichen Namens ersetzen oder src/width/height/alt anpassen. image: null zeigt eine gestaltete Bildfläche ohne Foto. symbolic: true markiert intern ein Symbolbild (ohne sichtbaren Hinweis).",
   "steps": [
     {
       "title": "Anfrage stellen",

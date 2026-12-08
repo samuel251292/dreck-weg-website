@@ -149,3 +149,11 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 - Vercel baut für Branches `claude/**` keine Vorschau mehr (`git.deploymentEnabled` in `vercel.json`). Grund: Jede Vorschau
   wollte über die Neon-Integration eine eigene Datenbank-Kopie anlegen und scheiterte mit „Resource provisioning failed“.
 - Die Live-Seite (`main`) ist davon nicht betroffen. Auf Wunsch des Betreibers – Prüfung erfolgt vor dem Merge lokal.
+
+## Fotos für die Leistungen (Nachtrag)
+
+- Alle fünf Leistungen haben jetzt ein Foto statt der gestalteten Bildfläche (Startseite, Leistungsübersicht, Detailseiten).
+- Zuordnung: Wohnzimmer → Wohnungs- & Hausreinigung, Schreibtisch mit Handschuhen → Büro- & Geschäftsreinigung, Raum in Renovierung → Reinigung nach Bau & Renovierung, Container-Lkw → Bauschutt-Abtransport, Glasfassade → Fenster- & Fassadenreinigung.
+- Dateien: `src/assets/img/leistungen/<id>.jpg` und `.avif`, mittig auf 16:10 zugeschnitten, 1200 × 750 px, ohne Metadaten.
+- Als Symbolbilder markiert (`symbolic: true`), da keine eigenen Auftragsfotos.
+- Geprüft auf Desktop (1440 px) und Handy (375 px).
