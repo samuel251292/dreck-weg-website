@@ -1,6 +1,20 @@
 // Grundgerüst: <head>, Header mit Navigation, Footer und „Nach oben“-Button.
 import { esc, telHref, waHref, mailHref } from './util.mjs';
 import { icon } from './icons.mjs';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const ASSET_ROOT = new URL('../assets/', import.meta.url);
+const assetVersions = new Map();
+// Hängt einen Inhalts-Hash an, damit Browser nach jeder Änderung die neue Datei laden.
+export function asset(url) {
+  if (!assetVersions.has(url)) {
+    let v = '';
+    try { v = createHash('sha256').update(readFileSync(new URL(url.replace(/^\/assets\//, ''), ASSET_ROOT))).digest('hex').slice(0, 10); } catch {}
+    assetVersions.set(url, v ? `${url}?v=${v}` : url);
+  }
+  return assetVersions.get(url);
+}
 
 export function logo(site, { tag = true } = {}) {
   const l = site.site.logo;
@@ -44,8 +58,8 @@ ${site.site.published ? `<link rel="canonical" href="${esc(site.site.url.replace
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/geist-400.ttf" as="font" type="font/ttf" crossorigin>
 ${preload ? `<link rel="preload" href="${esc(preload)}" as="image" fetchpriority="high">` : ''}
-<link rel="stylesheet" href="/assets/css/main.css">
-${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+<link rel="stylesheet" href="${asset('/assets/css/main.css')}">
+${scripts.map((s) => `<script src="${asset(s)}" defer></script>`).join('\n')}
 ${ld ? jsonLd(site) : ''}
 </head>`;
 }
