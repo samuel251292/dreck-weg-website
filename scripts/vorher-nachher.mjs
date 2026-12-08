@@ -6,7 +6,7 @@
 //   npm run vorher-nachher -- ~/Desktop/kueche-vorher.jpg ~/Desktop/kueche-nachher.jpg "Küche nach Renovierung, Wien 1170"
 //
 // Was passiert:
-//   1. Beide Fotos werden mittig auf das Format 16:10 zugeschnitten und auf max. 1600 × 1000 px verkleinert.
+//   1. Beide Fotos werden mittig auf das Format 16:10 zugeschnitten und auf max. 1200 × 750 px verkleinert.
 //   2. Alle Metadaten (z. B. GPS-Standort, Kamera, Aufnahmezeit) werden entfernt.
 //   3. Es entstehen je eine JPG- und eine kleinere AVIF-Datei in src/assets/img/referenzen/.
 //   4. Das Projekt wird vorne in content/site.json (beforeAfter.items) eingetragen.
@@ -26,7 +26,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'src/assets/img/referenzen');
 const SITE_JSON = path.join(ROOT, 'content/site.json');
 const RATIO = 16 / 10;
-const MAX_W = 1600;
+const MAX_W = 1200;
 
 function fail(msg) {
   console.error(`\nFehler: ${msg}\n\nAufruf: npm run vorher-nachher -- <vorher-foto> <nachher-foto> "<Beschriftung>"\n`);
@@ -70,8 +70,10 @@ function processPhoto(src, kind, rotate) {
   if (rotate) sips('-r', String(Number(rotate)), bmp);
 
   let { w, h } = size(bmp);
-  const cropW = Math.min(w, Math.round(h * RATIO));
-  const cropH = Math.min(h, Math.round(cropW / RATIO));
+  // Gerade Pixelmaße: Browser zeigen AVIF-Dateien mit ungerader Breite/Höhe aus sips nicht an.
+  const even = (n) => n - (n % 2);
+  const cropW = even(Math.min(w, Math.round(h * RATIO)));
+  const cropH = even(Math.min(h, Math.round(cropW / RATIO)));
   sips('-c', String(cropH), String(cropW), bmp); // mittig zuschneiden
   ({ w, h } = size(bmp));
   if (w > MAX_W) sips('-z', String(Math.round(MAX_W / RATIO)), String(MAX_W), bmp);

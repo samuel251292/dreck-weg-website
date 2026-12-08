@@ -237,32 +237,32 @@
         "caption": "Fensterreinigung außen",
         "example": true,
         "before": {
-          "src": "/assets/img/referenzen/beispiel-fenster-aussen-vorher.jpg",
-          "width": 883,
-          "height": 552,
-          "alt": "Vorher: Fenster von außen mit Wasserflecken und Schlieren"
+          "src": "/assets/img/referenzen/beispiel-fenster-vorher.jpg",
+          "width": 1200,
+          "height": 750,
+          "alt": "Vorher: Fenster von außen mit Schmutzschlieren und Spinnweben"
         },
         "after": {
-          "src": "/assets/img/referenzen/beispiel-fenster-aussen-nachher.jpg",
-          "width": 883,
-          "height": 552,
+          "src": "/assets/img/referenzen/beispiel-fenster-nachher.jpg",
+          "width": 1200,
+          "height": 750,
           "alt": "Nachher: dasselbe Fenster streifenfrei sauber"
         }
       },
       {
-        "caption": "Glasfront im Büro",
+        "caption": "Fensterfront außen",
         "example": true,
         "before": {
-          "src": "/assets/img/referenzen/beispiel-buero-glasfront-vorher.jpg",
-          "width": 883,
-          "height": 552,
-          "alt": "Vorher: Glasfront im Büro mit Handabdrücken und Schmutzschleiern"
+          "src": "/assets/img/referenzen/beispiel-fensterfront-vorher.jpg",
+          "width": 1200,
+          "height": 750,
+          "alt": "Vorher: große Fensterfront mit Schmutzschlieren und Handabdrücken"
         },
         "after": {
-          "src": "/assets/img/referenzen/beispiel-buero-glasfront-nachher.jpg",
-          "width": 883,
-          "height": 552,
-          "alt": "Nachher: dieselbe Glasfront klar und sauber"
+          "src": "/assets/img/referenzen/beispiel-fensterfront-nachher.jpg",
+          "width": 1200,
+          "height": 750,
+          "alt": "Nachher: Fensterfront klar und sauber"
         }
       }
     ],
