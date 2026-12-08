@@ -86,7 +86,7 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 
 ## Online-Betrieb (Vercel + Neon)
 
-- Vercel-Projekt `dreck-weg` ist mit diesem Repository verbunden: Jeder Push auf `main` geht automatisch online, jeder Pull Request bekommt eine Vorschau-Adresse.
+- Vercel-Projekt `dreck-weg` ist mit diesem Repository verbunden: Jeder Push auf `main` geht automatisch online. Vorschau-Deployments für Pull-Request-Branches (`claude/…`) sind in `vercel.json` abgeschaltet (`git.deploymentEnabled`), weil die Neon-Integration dafür jeweils eine eigene Datenbank-Kopie anlegen würde und das Limit des Gratis-Tarifs erreicht war. Geprüft wird vor dem Merge lokal (`npm run dev`, `npm test`).
 - Statische Seiten liefert Vercel aus `dist/` aus, `/api/*` läuft über `api/handler.mjs`.
 - Datenbank: Neon (Vercel → Projekt → Storage). Vercel setzt `DATABASE_URL` automatisch; die Tabellen legt die Website beim ersten Aufruf selbst an.
 - In Vercel unter Settings → Environment Variables `ADMIN_PASSWORD` (mind. 12 Zeichen) setzen, sonst ist der Betreiberbereich deaktiviert.
