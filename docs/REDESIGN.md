@@ -143,3 +143,9 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
   Tablet bis 4 (2 × 2), Desktop bis 6 (3 × 2). Bei bis zu 3 Bewertungen nur eine Reihe.
 - Geladen werden die 30 neuesten freigegebenen Bewertungen (vorher 6). Ab mehr als 8 Seiten zeigt die Steuerung „3 / 12“ statt Punkten.
 - Pfeile und Punkte erscheinen nur, wenn es mehr als eine Seite gibt.
+
+## Keine Vorschau-Deployments mehr (Nachtrag)
+
+- Vercel baut für Branches `claude/**` keine Vorschau mehr (`git.deploymentEnabled` in `vercel.json`). Grund: Jede Vorschau
+  wollte über die Neon-Integration eine eigene Datenbank-Kopie anlegen und scheiterte mit „Resource provisioning failed“.
+- Die Live-Seite (`main`) ist davon nicht betroffen. Auf Wunsch des Betreibers – Prüfung erfolgt vor dem Merge lokal.
