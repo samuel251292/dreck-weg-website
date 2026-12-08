@@ -339,30 +339,58 @@
     return wrap;
   }
 
-  // Punkte unter den wischbaren Bewertungen (nur Handy sichtbar, siehe CSS)
-  function setupReviewDots(list) {
-    const dotsWrap = $('[data-reviews-dots]', reviewsWrap);
+  // Bewertungen seitlich durchblättern: Pfeile und Punkte, eine „Seite“ = so viele Spalten, wie sichtbar sind
+  // (Handy 1 Bewertung, Tablet bis 4, Desktop bis 6 – siehe CSS).
+  function setupReviewSlider(list) {
+    const controls = $('[data-reviews-controls]', reviewsWrap);
+    if (!controls) return;
+    const dotsWrap = $('[data-reviews-dots]', controls);
+    const prev = $('[data-reviews-prev]', controls);
+    const next = $('[data-reviews-next]', controls);
     const items = Array.from(list.children);
-    if (!dotsWrap || items.length < 2) return;
-    dotsWrap.replaceChildren(...items.map((item, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'dots__dot';
-      dot.setAttribute('aria-label', `Bewertung ${i + 1} von ${items.length} anzeigen`);
-      dot.addEventListener('click', () => list.scrollTo({ left: item.offsetLeft - list.offsetLeft, behavior: behavior() }));
-      return dot;
-    }));
-    dotsWrap.hidden = false;
-    const dots = Array.from(dotsWrap.children);
-    const update = () => {
-      const max = list.scrollWidth - list.clientWidth;
-      const step = items[1].offsetLeft - items[0].offsetLeft;
-      const idx = list.scrollLeft >= max - 4 ? items.length - 1 : Math.round(list.scrollLeft / step);
-      dots.forEach((d, i) => { d.toggleAttribute('data-active', i === idx); d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+    list.classList.toggle('is-multi', items.length > 3);
+
+    const metrics = () => {
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      const colW = items[0].getBoundingClientRect().width;
+      const visible = Math.max(1, Math.round((list.clientWidth + gap) / (colW + gap)));
+      const rows = items.filter((it) => it.offsetLeft === items[0].offsetLeft).length;
+      const pages = Math.max(1, Math.ceil(Math.ceil(items.length / rows) / visible));
+      return { step: visible * (colW + gap), pages };
     };
+    const goTo = (page) => list.scrollTo({ left: page * metrics().step, behavior: behavior() });
+
+    let pageCount = 0;
+    const update = () => {
+      const { step, pages } = metrics();
+      const useCounter = pages > 8; // bei vielen Seiten „3 / 12“ statt zu vieler Punkte
+      if (pages !== pageCount) {
+        pageCount = pages;
+        dotsWrap.classList.toggle('reviews__dots--count', useCounter);
+        if (useCounter) dotsWrap.replaceChildren();
+        else dotsWrap.replaceChildren(...Array.from({ length: pages }, (_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'dots__dot';
+          dot.setAttribute('aria-label', `Bewertungen, Seite ${i + 1} von ${pages}`);
+          dot.addEventListener('click', () => goTo(i));
+          return dot;
+        }));
+      }
+      controls.hidden = pages < 2;
+      const max = list.scrollWidth - list.clientWidth;
+      const idx = list.scrollLeft >= max - 4 ? pages - 1 : Math.round(list.scrollLeft / step);
+      if (useCounter) dotsWrap.textContent = `${idx + 1} / ${pages}`;
+      Array.from(dotsWrap.children).forEach((d, i) => { d.toggleAttribute('data-active', i === idx); d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+      prev.disabled = list.scrollLeft <= 4;
+      next.disabled = list.scrollLeft >= max - 4;
+    };
+    prev.addEventListener('click', () => list.scrollBy({ left: -metrics().step, behavior: behavior() }));
+    next.addEventListener('click', () => list.scrollBy({ left: metrics().step, behavior: behavior() }));
     let raf = 0;
-    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener('resize', update);
+    const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
+    list.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     update();
   }
 
@@ -375,7 +403,7 @@
       if (!reviews.length) return; // ehrlicher Leerzustand bleibt sichtbar
       const list = $('[data-reviews-list]', reviewsWrap);
       list.innerHTML = '';
-      for (const r of reviews.slice(0, 6)) {
+      for (const r of reviews.slice(0, 30)) { // höchstens 30 neueste, je Ansicht max. 6
         const li = document.createElement('li');
         li.className = 'review';
         const quote = document.createElement('blockquote');
@@ -392,7 +420,7 @@
       }
       $('[data-reviews-empty]', reviewsWrap).hidden = true;
       list.hidden = false;
-      setupReviewDots(list);
+      setupReviewSlider(list);
     } catch { /* Leerzustand bleibt bestehen */ }
   }
   loadReviews();

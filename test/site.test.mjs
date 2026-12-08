@@ -113,3 +113,10 @@ test('Beispielbilder sind sichtbar als „Beispielhafte Darstellung“ gekennzei
     assert.ok(html.includes(`${it.caption} · Beispielhafte Darstellung`), it.caption);
   }
 });
+
+test('Bewertungen haben Blätter-Steuerung (Pfeile und Punkte)', () => {
+  const html = readFileSync(fileFor('/'), 'utf8');
+  for (const attr of ['data-reviews-list', 'data-reviews-controls', 'data-reviews-prev', 'data-reviews-next', 'data-reviews-dots']) {
+    assert.ok(html.includes(attr), attr);
+  }
+});
