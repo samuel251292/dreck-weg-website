@@ -55,6 +55,32 @@
     drops.forEach((d) => { if (!d.contains(e.target)) setDrop(d, false); });
   });
 
+  /* ---------- Footer: Spalten auf dem Handy aufklappbar ---------- */
+  const folds = $$('[data-fold]');
+  function setupFolds() {
+    folds.forEach((col) => {
+      const btn = $('[data-fold-toggle]', col);
+      if (!btn) return;
+      if (mobile.matches) {
+        btn.disabled = false;
+        btn.setAttribute('aria-expanded', String(col.classList.contains('is-open')));
+      } else {
+        // Ab Tablet sind alle Spalten offen; der Titel ist dann nur eine Überschrift.
+        btn.disabled = true;
+        btn.removeAttribute('aria-expanded');
+      }
+    });
+  }
+  folds.forEach((col) => {
+    $('[data-fold-toggle]', col)?.addEventListener('click', (e) => {
+      const open = !col.classList.contains('is-open');
+      col.classList.toggle('is-open', open);
+      e.currentTarget.setAttribute('aria-expanded', String(open));
+    });
+  });
+  setupFolds();
+  mobile.addEventListener('change', setupFolds);
+
   /* ---------- Scroll: Header-Schatten, Nach-oben-Button, Parallax ---------- */
   const toTop = $('[data-to-top]');
   if (toTop) toTop.hidden = false;

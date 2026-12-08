@@ -72,3 +72,10 @@ test('Kein sichtbarer Symbolbild-Hinweis auf den Seiten (auf Wunsch entfernt)', 
     assert.doesNotMatch(readFileSync(fileFor(p), 'utf8'), /kein abgebildetes Kundenprojekt/, p);
   }
 });
+
+test('Footer-Aufklapper verweisen auf vorhandene Listen', () => {
+  const html = readFileSync(fileFor('/'), 'utf8');
+  const ids = [...html.matchAll(/data-fold-toggle|aria-controls="(f-[a-z]+)"/g)].map((m) => m[1]).filter(Boolean);
+  assert.deepEqual(ids, ['f-nav', 'f-services', 'f-contact']);
+  for (const id of ids) assert.match(html, new RegExp(`<ul class="footer__list[^"]*" id="${id}"`));
+});
