@@ -1,0 +1,84 @@
+# Redesign „Clean Premium“ – Änderungsprotokoll
+
+Branch: `claude/clean-premium-redesign` · Grundlage: die freigegebenen Mockups (Startseite, Leistungen,
+Leistungsdetail, Anfrage, Mobil-Ansichten) und das Briefing „DRECKWEG – Official Website Redesign“.
+
+## Designsystem
+
+| Token | Wert | Verwendung |
+|---|---|---|
+| Deep Navy | `#062747` | Überschriften, Hero, Footer, dunkle Flächen |
+| Clean Cyan | `#00B8D4` | Primär-Buttons (mit Navy-Schrift), Akzente auf Dunkel |
+| Ocean Blue | `#007DA8` | Akzentwörter, Links und Icons auf Hell |
+| White | `#FFFFFF` | Grundfläche |
+| Ice Blue | `#EAF8FC` | Icon-Kacheln, Platzhalter, Hinweisboxen |
+| Soft Gray | `#F4F6F8` | Wechselnde Abschnittshintergründe |
+| Slate Gray | `#64748B` | Sekundäre Icons, Linien |
+
+- Keine weiteren Markenfarben. Fließtext-Grau ist eine Mischung aus Navy und Weiß (Kontrast > 7:1).
+  Rot `#B42318` wird ausschließlich funktional für Formularfehler verwendet.
+- Kontrast: Cyan-Buttons tragen Navy-Schrift (Cyan + Weiß wäre < 4,5:1). Akzentwörter: Ocean Blue auf Hell, Cyan auf Dunkel.
+- Schriften: **Montserrat** 600/700 (Überschriften), **Inter** 400–600 (Text) – selbst gehostet als WOFF2
+  (`src/assets/fonts/`, SIL OFL), keine Verbindung zu Google.
+- Alle Tokens zentral in `src/styles/tokens.css` (Farben, Schriftgrößen mit `clamp()`, Abstände, Radien, Schatten, Bewegung).
+
+## Seiten
+
+| URL | Inhalt |
+|---|---|
+| `/` | Hero mit Parallax-Bild, Kennzahlen-Leiste, Leistungs-Karussell, Vorher-Nachher-Regler, Vorteile, Bewertungen, Ablauf, Schnellanfrage, FAQ |
+| `/leistungen/` | Übersicht aller 5 Leistungen, Vorteile, Ablauf, CTA |
+| `/leistungen/<slug>/` | 5 Detailseiten: Leistungsumfang, Rhythmus, Vorteile, Seitenkarte mit Kontakt, weitere Leistungen, FAQ |
+| `/ueber-uns/` | Werte, Team (Platzhalter), Bewertungen |
+| `/anfrage/` | Vollständiges Anfrageformular; Vorauswahl per `?leistung=<id>&rhythmus=<wert>` |
+| `/kontakt/` | Kontaktwege + Kurzanfrage |
+| `/faq/` | Häufige Fragen (mit FAQPage-Daten) |
+| `/referenzen/` | Platzhalter, `noindex`, nicht in Navigation/Sitemap |
+| `/impressum.html`, `/datenschutz.html` | Rechtliches im neuen Layout (URLs unverändert); Datenschutz ergänzt um Vercel/Neon und lokale Schriften |
+| `/admin/` | Betreiberbereich – Funktion unverändert, neues Layout |
+
+## UI-Anforderungen – Umsetzung
+
+- **Mobile first**, Breakpoints 600 / 768 / 1024 / 1200 px; geprüft bei 320, 390, 768, 1024 und 1440 px auf allen 16 Seiten (kein horizontaler Überlauf).
+- **Parallax** dezent nur im Hero, nur Desktop und nur ohne `prefers-reduced-motion`.
+- **Scroll-Animationen** (Einblenden) per IntersectionObserver; ohne JavaScript ist alles sofort sichtbar.
+- **Hover/Fokus**: sichtbare Fokusringe (`:focus-visible`), keine Glow-Effekte.
+- **Vorher-Nachher-Regler**: Tastatur- und Touch-bedienbar (`input type=range`), derzeit mit gekennzeichneter Illustration.
+- **Leistungskarten** mobil horizontal scrollbar (Scroll Snap) mit Pfeilen und Punkten.
+- **Kompakte Mobilnavigation**: volle Höhe, Leistungen als Unterpunkte, Escape schließt, Fokus kehrt zum Menü-Button zurück.
+- **„Nach oben“-Button** fix 48 × 48 px.
+- **SEO**: individuelle Titel/Beschreibungen, Canonical, Open Graph, JSON-LD (LocalBusiness, BreadcrumbList, Service, FAQPage), Sitemap.
+- **Bilder**: `<picture>` – liegt neben einer WebP/JPG/PNG-Datei eine gleichnamige `.avif`, wird sie automatisch als
+  bevorzugte Quelle eingebunden (Hero: 28 KB AVIF statt 48 KB WebP; erzeugt mit macOS `sips -s format avif`); fehlende Fotos sind sichtbar als „Platzhalter – Foto folgt“ markiert,
+  Symbolbilder mit „Allgemeines Symbolbild – kein abgebildetes Kundenprojekt.“
+
+## Bewusst nicht übernommen (keine erfundenen Inhalte)
+
+Aus den Mockups wurden **nicht** übernommen, weil keine echten Daten vorliegen: Kennzahlen wie Kundenanzahl oder
+Bewertungsschnitt, Beispiel-Bewertungen, Teamfotos/Namen, Zertifikate, „Video ansehen“-Button sowie zusätzliche
+Leistungen. Stattdessen: sachliche Kennzahlen-Leiste (Wien, Individuell, Unverbindlich, Flexibel), echte
+Bewertungen aus der bestehenden Freigabe-Funktion, gekennzeichnete Platzhalter.
+
+## Technik
+
+- Keine neuen Abhängigkeiten. CSS ist in Dateien aufgeteilt und wird beim Build gebündelt; Cache-Busting per Inhalts-Hash.
+- Wiederverwendbare Komponenten in `src/render/components/` (Seitenrahmen, UI-Bausteine, Formular).
+- **API, Datenbank und Validierung unverändert.** Das Formular sendet dieselben Felder an `/api/inquiries`.
+- Content Security Policy unverändert (`'self'`), keine externen Ressourcen.
+
+## Tests
+
+`npm test` – 24 Tests: bestehende API-/Vercel-Tests plus neue Seiten-Tests (`test/site.test.mjs`):
+alle Seiten vorhanden; Titel, Beschreibung, eine H1; keine toten internen Links/Assets; keine Beispiel-Kontaktdaten;
+Referenzen `noindex`; strukturierte Daten und Anfrage-Vorauswahl auf Leistungsseiten.
+
+Manuell geprüft: Anfrage mit Vorauswahl erfolgreich abgeschickt (Testeintrag danach gelöscht), Validierung,
+Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
+
+## Offen (benötigt Zulieferung)
+
+1. **Neues Logo** als Datei (SVG bevorzugt) – derzeit wird das bisherige Logo unverändert verwendet.
+2. Bestätigung der Kontaktdaten (Telefon, E-Mail, Adresse).
+3. Ob weitere Leistungen ergänzt werden sollen.
+4. Echte Fotos (Hero, Leistungen, Vorher-Nachher, Team) und Texte für „Über uns“.
+5. Rechtliche Prüfung von Impressum und Datenschutzerklärung.

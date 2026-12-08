@@ -1,6 +1,8 @@
 # Dreck Weg – Website (Reinigungsservice Wien)
 
-Mobile-first Onepage mit Anfrageformular, Bewertungsfunktion mit Freigabe und passwortgeschütztem Betreiberbereich.
+Mobile-first Website (Startseite, Leistungen mit Detailseiten, Über uns, Anfrage, Kontakt, FAQ, Rechtliches) mit
+Anfrageformular, Bewertungsfunktion mit Freigabe und passwortgeschütztem Betreiberbereich.
+Design „Clean Premium“ – Details und Änderungsprotokoll in [`docs/REDESIGN.md`](docs/REDESIGN.md).
 Ohne externe Abhängigkeiten: nur Node.js (≥ 22.13, getestet mit 26) – kein `npm install` nötig.
 
 > **Status: Entwurf – nicht veröffentlichen.** Solange `site.published` in `content/site.json` auf `false` steht,
@@ -25,7 +27,8 @@ Betreiberbereich: `/admin/` – Anfragen ansehen, Status setzen, löschen; Bewer
 ## Inhalte ändern – alles zentral in `content/site.json`
 
 - **Kontakt:** Telefon, WhatsApp, E-Mail, Adresse, Erreichbarkeit, Wochentage (`days`), Einsatzgebiet
-- **Leistungen, Ablauf, Vorteile, Vertrauensargumente, Preis-Hinweis**
+- **Leistungen** inkl. Detailseiten (`slug`, `short`, `intro`, `scope`, `frequency`), **Ablauf, Vorteile, Preis-Hinweis**
+- **Kennzahlen-Leiste** (`facts`), **Hero-Merkmale** (`heroBadges`), **Über uns** (`about`), **FAQ** (`faq`)
 - **Navigation, rechtliche Links, Social-Media-Links** (leer = im Footer ausgeblendet)
 - **Formularoptionen** (Uhrzeitfenster, Hinweistexte)
 - **Bilder:** pro Leistung `image` (siehe `_services_image_hinweis`); `symbolic: true` blendet automatisch
@@ -38,9 +41,14 @@ Nach Änderungen: `npm run build` (im Dev-Modus automatisch).
 
 ```
 content/site.json        zentrale Inhalte & Konfiguration
-src/render/*.mjs         HTML-Vorlagen (Startseite, Rechtliches, Betreiberbereich, Illustrationen, Icons)
-src/assets/css/main.css  Stylesheet (mobile first; Tokens, Komponenten, Abschnitte, Breakpoints, Bewegung)
-src/assets/js/main.js    Navigation, Slider (Scroll Snap), Formulare, Bewertungen, Parallax, „Nach oben“
+src/render/components/   wiederverwendbare Bausteine: shell (Kopf, Header, Footer, Seitenrahmen), ui, forms
+src/render/pages/        Seiten: home, services, info (Anfrage, Kontakt, FAQ, Über uns, Referenzen), legal, admin
+src/render/assets.mjs    CSS-Bündelung und Cache-Busting (?v=<Hash>)
+src/render/icons.mjs     Icon-Set (Inline-SVG)
+src/styles/*.css         Stylesheet, mobile first: tokens (Farben, Schriften, Abstände) → base → components → pages → admin
+                         (wird beim Build zu dist/assets/css/main.css gebündelt)
+src/assets/fonts/        Inter & Montserrat (selbst gehostet, SIL OFL)
+src/assets/js/main.js    Navigation, Dropdown, Karussell, Vorher-Nachher-Regler, Formulare, Bewertungen, Parallax, „Nach oben“
 src/assets/js/admin.js   Betreiberbereich
 server/handler.mjs       API und Auslieferung (gemeinsam für lokal und Vercel)
 server/db.mjs            Speicherung lokal in SQLite (node:sqlite)
@@ -48,7 +56,7 @@ server/neon.mjs          Speicherung online in Neon/Postgres (HTTP, ohne Pakete)
 api/handler.mjs          Vercel-Funktion für /api/*
 vercel.json              Vercel: Build, Weiterleitung /api/*, Sicherheitsheader
 scripts/build.mjs        Produktions-Build → dist/
-test/                    API- und Vercel-Tests (node:test)
+test/                    API-, Seiten- und Vercel-Tests (node:test)
 data/                    Datenbank (nicht im Repository, nicht öffentlich ausgeliefert)
 ```
 
@@ -75,9 +83,11 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 - [ ] Domain (z. B. dreckweg.at) prüfen/registrieren, Hosting mit Node.js ≥ 22.13 und HTTPS
 - [ ] Endgültige Telefonnummer, WhatsApp, E-Mail (z. B. office@dreckweg.at), Adresse
 - [ ] Wochentage der Erreichbarkeit bestätigen (`contact.days`)
-- [ ] **Impressum und Datenschutzerklärung** durch geprüfte Texte ersetzen (`src/render/legal.mjs`)
+- [ ] **Impressum und Datenschutzerklärung** durch geprüfte Texte ersetzen (`src/render/pages/legal.mjs`)
 - [ ] E-Mail-Benachrichtigung bei neuen Anfragen (noch nicht umgesetzt – Anfragen nur im Betreiberbereich sichtbar)
 - [ ] Backup der Datenbank (`data/`) und Löschfristen festlegen
-- [ ] Eigene Fotos bzw. gekennzeichnete Symbolbilder einfügen
+- [ ] **Neues Logo** als Datei (SVG bevorzugt) einsetzen – derzeit noch das bisherige `logo.png`
+- [ ] Eigene Fotos bzw. gekennzeichnete Symbolbilder einfügen (Platzhalter sind als „Platzhalter – Foto folgt“ markiert)
+- [ ] Texte und Team-Fotos für „Über uns“, echte Referenzen (Seite `/referenzen/` ist bis dahin `noindex`)
 - [ ] Optional: Foto-Upload im Anfrageformular
 - [ ] Danach `site.published` auf `true` setzen

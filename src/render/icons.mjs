@@ -31,6 +31,17 @@ const P = {
   alert: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5v.01"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.5v.01"/>',
   image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8.5 9"/>',
+  chevronRight: '<path d="m9 6 6 6-6 6"/>',
+  arrowLeft: '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
+  window: '<rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M12 3.5v17M4 12h16"/><path d="m14.5 6.5 2.5 2.5"/>',
+  building: '<path d="M4 21V5.5L12 3v18"/><path d="M12 8.5 20 10v11"/><path d="M3 21h18"/><path d="M7 8h2M7 11.5h2M7 15h2M15 13h2M15 16.5h2"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="16.5" cy="9" r="2.6"/><path d="M15.5 14.6c2.6-.3 4.4 1.3 5 4.4"/>',
+  quote: '<path d="M9.5 7.5C6.8 8.3 5 10.4 5 13.4V17h4.5v-4.5H7.2c.2-1.6 1.2-2.7 2.8-3.3l-.5-1.7Z"/><path d="M18.5 7.5c-2.7.8-4.5 2.9-4.5 5.9V17h4.5v-4.5h-2.3c.2-1.6 1.2-2.7 2.8-3.3l-.5-1.7Z"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  send: '<path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3Z"/>',
+  list: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5"/>',
+  bolt: '<path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8Z"/>',
 };
 
 export function icon(name, cls = '') {

@@ -1,17 +1,16 @@
 // Betreiberbereich: Anmeldung, Anfragen und Bewertungsfreigabe. Daten kommen ausschließlich über die geschützte API.
-import { head } from './layout.mjs';
-import { logo } from './layout.mjs';
-import { esc } from './util.mjs';
+import { head, logo } from '../components/shell.mjs';
+import { esc } from '../util.mjs';
 
 export function renderAdmin(site) {
   const services = Object.fromEntries(site.services.map((s) => [s.id, s.title]));
   const times = Object.fromEntries(site.form.timeWindows.map((t) => [t.value, t.label]));
   const freqs = Object.fromEntries((site.form.frequencies || []).map((f) => [f.value, f.label]));
-  return `${head(site, { title: `Betreiberbereich – ${site.site.name}`, description: 'Betreiberbereich', path: '/admin/', noindex: true, scripts: ['/assets/js/admin.js'] })}
+  return `${head(site, { title: `Betreiberbereich – ${site.site.name}`, description: 'Betreiberbereich', path: '/admin/', noindex: true, scripts: ['/assets/js/admin.js'], ld: false })}
 <body class="admin" data-services="${esc(JSON.stringify(services))}" data-times="${esc(JSON.stringify(times))}" data-freqs="${esc(JSON.stringify(freqs))}">
 <header class="admin__bar">
   <div class="container admin__bar-inner">
-    <a class="brand" href="/">${logo(site)}</a>
+    <a class="brand" href="/">${logo(site)}<span class="visually-hidden"> – zur Startseite</span></a>
     <button class="btn btn--outline btn--sm" type="button" data-logout hidden>Abmelden</button>
   </div>
 </header>
