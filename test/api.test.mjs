@@ -39,7 +39,7 @@ test('Startseite wird mit Sicherheitsheadern ausgeliefert', async () => {
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-security-policy'), /default-src 'self'/);
   const html = await res.text();
-  assert.match(html, /Sauberkeit,/);
+  assert.match(html, /Sauberkeit/);
   assert.match(html, /tel:\+436767486841/);
   assert.match(html, /https:\/\/wa\.me\/436767486841/);
   assert.match(html, /noindex/); // noch nicht veröffentlicht
