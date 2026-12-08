@@ -4,7 +4,6 @@ import { icon } from '../icons.mjs';
 import { asset, hasAsset } from '../assets.mjs';
 import { servicePath, inquiryPath } from './shell.mjs';
 
-export const SYMBOL_NOTE = 'Allgemeines Symbolbild – kein abgebildetes Kundenprojekt.';
 export const PLACEHOLDER_NOTE = 'Platzhalter – Foto folgt';
 
 /* ---------- Bilder ---------- */
@@ -17,7 +16,6 @@ function avifSource(src) {
 export function picture(img, { eager = false, cls = '', sizes = '' } = {}) {
   return `<figure class="media ${cls}">
     <picture>${avifSource(img.src)}<img src="${esc(asset(img.src))}" width="${img.width}" height="${img.height}" alt="${esc(img.alt || '')}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${sizes ? ` sizes="${sizes}"` : ''}></picture>
-    ${img.symbolic ? `<figcaption class="media__note">${SYMBOL_NOTE}</figcaption>` : ''}
   </figure>`;
 }
 

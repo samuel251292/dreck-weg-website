@@ -66,3 +66,9 @@ test('Leistungsseiten enthalten strukturierte Daten und Anfrage-Link mit Vorausw
     assert.match(html, new RegExp(`/anfrage/\\?leistung=${s.id}`), s.slug);
   }
 });
+
+test('Kein sichtbarer Symbolbild-Hinweis auf den Seiten (auf Wunsch entfernt)', () => {
+  for (const p of pages()) {
+    assert.doesNotMatch(readFileSync(fileFor(p), 'utf8'), /kein abgebildetes Kundenprojekt/, p);
+  }
+});

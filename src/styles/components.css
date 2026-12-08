@@ -138,7 +138,6 @@ body.menu-open { overflow: hidden; }
 /* ---------- Bilder & Platzhalter ---------- */
 .media { position: relative; margin: 0; overflow: hidden; }
 .media img { width: 100%; height: 100%; object-fit: cover; }
-.media__note { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 5px 10px; border-radius: var(--pill); background: color-mix(in srgb, var(--navy) 82%, transparent); color: var(--white); font-size: .6875rem; line-height: 1.35; }
 .ph { position: relative; display: grid; place-items: center; margin: 0; overflow: hidden; aspect-ratio: 4 / 3; border-radius: inherit; background: linear-gradient(135deg, var(--ice), color-mix(in srgb, var(--cyan) 22%, white)); color: var(--ocean); }
 .ph--navy { background: linear-gradient(135deg, var(--navy), var(--navy-soft)); color: var(--cyan); }
 .ph::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, transparent 0 22px, color-mix(in srgb, white 35%, transparent) 22px 23px); opacity: .6; }

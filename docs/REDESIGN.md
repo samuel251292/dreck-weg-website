@@ -49,8 +49,8 @@ Leistungsdetail, Anfrage, Mobil-Ansichten) und das Briefing „DRECKWEG – Offi
 - **„Nach oben“-Button** fix 48 × 48 px.
 - **SEO**: individuelle Titel/Beschreibungen, Canonical, Open Graph, JSON-LD (LocalBusiness, BreadcrumbList, Service, FAQPage), Sitemap.
 - **Bilder**: `<picture>` – liegt neben einer WebP/JPG/PNG-Datei eine gleichnamige `.avif`, wird sie automatisch als
-  bevorzugte Quelle eingebunden (Hero: 28 KB AVIF statt 48 KB WebP; erzeugt mit macOS `sips -s format avif`); fehlende Fotos sind sichtbar als „Platzhalter – Foto folgt“ markiert,
-  Symbolbilder mit „Allgemeines Symbolbild – kein abgebildetes Kundenprojekt.“
+  bevorzugte Quelle eingebunden (Hero: 28 KB AVIF statt 48 KB WebP; erzeugt mit macOS `sips -s format avif`); fehlende Fotos sind sichtbar als „Platzhalter – Foto folgt“ markiert.
+  Der Hinweis „Allgemeines Symbolbild …“ auf dem Hero-Bild wurde auf Wunsch entfernt (Alt-Text bleibt).
 
 ## Bewusst nicht übernommen (keine erfundenen Inhalte)
 
