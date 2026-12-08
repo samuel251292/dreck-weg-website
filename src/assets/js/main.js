@@ -339,6 +339,33 @@
     return wrap;
   }
 
+  // Punkte unter den wischbaren Bewertungen (nur Handy sichtbar, siehe CSS)
+  function setupReviewDots(list) {
+    const dotsWrap = $('[data-reviews-dots]', reviewsWrap);
+    const items = Array.from(list.children);
+    if (!dotsWrap || items.length < 2) return;
+    dotsWrap.replaceChildren(...items.map((item, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'dots__dot';
+      dot.setAttribute('aria-label', `Bewertung ${i + 1} von ${items.length} anzeigen`);
+      dot.addEventListener('click', () => list.scrollTo({ left: item.offsetLeft - list.offsetLeft, behavior: behavior() }));
+      return dot;
+    }));
+    dotsWrap.hidden = false;
+    const dots = Array.from(dotsWrap.children);
+    const update = () => {
+      const max = list.scrollWidth - list.clientWidth;
+      const step = items[1].offsetLeft - items[0].offsetLeft;
+      const idx = list.scrollLeft >= max - 4 ? items.length - 1 : Math.round(list.scrollLeft / step);
+      dots.forEach((d, i) => { d.toggleAttribute('data-active', i === idx); d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+    };
+    let raf = 0;
+    list.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   async function loadReviews() {
     if (!reviewsWrap) return;
     try {
@@ -365,6 +392,7 @@
       }
       $('[data-reviews-empty]', reviewsWrap).hidden = true;
       list.hidden = false;
+      setupReviewDots(list);
     } catch { /* Leerzustand bleibt bestehen */ }
   }
   loadReviews();

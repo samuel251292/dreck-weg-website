@@ -243,7 +243,15 @@ body.menu-open { overflow: hidden; }
 .reviews__icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--cyan); color: var(--navy); }
 .reviews__icon .icon { width: 24px; height: 24px; }
 .reviews__empty-title { font-weight: 600; color: var(--white); margin-bottom: 4px; }
-.reviews__list { display: grid; gap: 16px; }
+/* Handy: Bewertungen nebeneinander, seitlich wischbar; ab 768 px als Raster */
+.reviews__list { display: grid; grid-auto-flow: column; grid-auto-columns: 86%; gap: 16px; margin: 0; padding: 0 0 4px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.reviews__list::-webkit-scrollbar { display: none; }
+.reviews__list > li { scroll-snap-align: start; }
+.reviews__list:has(> li:only-child) { grid-auto-columns: 100%; }
+.reviews__dots { justify-content: center; margin-top: var(--s2); }
+.reviews__dots .dots__dot { padding: 0; border: 0; cursor: pointer; background: color-mix(in srgb, white 35%, transparent); }
+.reviews__dots .dots__dot[data-active] { background: var(--cyan); }
+.reviews__dots .dots__dot:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 .review { display: grid; gap: 12px; padding: var(--s3); border-radius: var(--r-lg); background: var(--white); color: var(--text); }
 .review blockquote { margin: 0; font-style: italic; }
 .review__meta { font-size: var(--fs-xs); color: var(--text-muted); }
@@ -425,7 +433,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
   .sgrid { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .step { grid-template-columns: 1fr; }
-  .reviews__list { grid-template-columns: repeat(2, 1fr); }
+  .reviews__list { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); overflow: visible; }
+  .reviews__dots { display: none; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (min-width: 1024px) {
