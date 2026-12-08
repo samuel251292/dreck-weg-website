@@ -51,7 +51,7 @@ Das Hilfsprogramm (`scripts/vorher-nachher.mjs`) schneidet beide Fotos mittig au
 auf max. 1600 px Breite, **entfernt alle Metadaten (auch den GPS-Standort)**, legt JPG + AVIF in
 `src/assets/img/referenzen/` ab und trägt das Projekt vorne in `beforeAfter.items` ein. Das erste Projekt
 erscheint zuerst im Slider auf der Startseite (bei mehreren Projekten mit Pfeilen und Punkten zum Weiterblättern), alle Projekte untereinander auf `/referenzen/` (die Seite wird dann auch für Suchmaschinen
-freigegeben). Falsch gedrehte Fotos: `--drehen-vorher 90` bzw. `--drehen-nachher 90` anhängen. Reihenfolge
+freigegeben). Falsch gedrehte Fotos: `--drehen-vorher 90` bzw. `--drehen-nachher 90` anhängen. Beispielbilder, die nicht aus einem eigenen Auftrag stammen: `--beispiel` anhängen – sie werden dann sichtbar als „Beispielhafte Darstellung“ gekennzeichnet und `/referenzen/` bleibt `noindex`. Reihenfolge
 oder Beschriftung lassen sich danach direkt in `content/site.json` ändern.
 
 Wichtig: nur echte Fotos aus eigenen Aufträgen, mit Zustimmung der Kundschaft; keine Personen,

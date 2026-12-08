@@ -232,8 +232,41 @@
     }
   ],
   "beforeAfter": {
-    "items": [],
-    "_hinweis": "Noch keine echten Aufnahmen. Später z. B. { \"before\": {\"src\": …, \"width\": …, \"height\": …, \"alt\": …}, \"after\": {…}, \"caption\": \"Wohnungsreinigung nach Renovierung, Wien 1170\" } eintragen. Solange leer, wird eine gekennzeichnete Illustration gezeigt."
+    "items": [
+      {
+        "caption": "Fensterreinigung außen",
+        "example": true,
+        "before": {
+          "src": "/assets/img/referenzen/beispiel-fenster-aussen-vorher.jpg",
+          "width": 883,
+          "height": 552,
+          "alt": "Vorher: Fenster von außen mit Wasserflecken und Schlieren"
+        },
+        "after": {
+          "src": "/assets/img/referenzen/beispiel-fenster-aussen-nachher.jpg",
+          "width": 883,
+          "height": 552,
+          "alt": "Nachher: dasselbe Fenster streifenfrei sauber"
+        }
+      },
+      {
+        "caption": "Glasfront im Büro",
+        "example": true,
+        "before": {
+          "src": "/assets/img/referenzen/beispiel-buero-glasfront-vorher.jpg",
+          "width": 883,
+          "height": 552,
+          "alt": "Vorher: Glasfront im Büro mit Handabdrücken und Schmutzschleiern"
+        },
+        "after": {
+          "src": "/assets/img/referenzen/beispiel-buero-glasfront-nachher.jpg",
+          "width": 883,
+          "height": 552,
+          "alt": "Nachher: dieselbe Glasfront klar und sauber"
+        }
+      }
+    ],
+    "_hinweis": "Projekte für den Vorher-Nachher-Slider (erstes Projekt zuerst). Hinzufügen mit \"npm run vorher-nachher\" (siehe README). \"example\": true = Beispielbild, kein eigener Auftrag – wird sichtbar als „Beispielhafte Darstellung“ gekennzeichnet. Durch echte Auftragsfotos ersetzen, sobald vorhanden."
   },
   "form": {
     "timeWindows": [

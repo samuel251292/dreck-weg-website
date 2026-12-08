@@ -14,6 +14,8 @@
 //
 // Danach: Ergebnis mit "npm run dev" ansehen. Ist ein Foto falsch gedreht,
 // mit --drehen-vorher 90 bzw. --drehen-nachher 90 (Grad im Uhrzeigersinn) erneut ausführen.
+// Beispielbilder, die nicht aus einem eigenen Auftrag stammen: --beispiel anhängen
+// (dann sichtbar als „Beispielhafte Darstellung“ gekennzeichnet).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -35,7 +37,8 @@ const args = process.argv.slice(2);
 const opts = {};
 const positional = [];
 for (let i = 0; i < args.length; i++) {
-  if (args[i].startsWith('--')) opts[args[i].slice(2)] = args[++i];
+  if (args[i] === '--beispiel') opts.beispiel = true; // kein echter Auftrag → wird als „Beispielhafte Darstellung“ gekennzeichnet
+  else if (args[i].startsWith('--')) opts[args[i].slice(2)] = args[++i];
   else positional.push(args[i]);
 }
 const [beforeFile, afterFile, caption = ''] = positional;
@@ -90,6 +93,7 @@ try {
   const text = caption.trim();
   const item = {
     caption: text,
+    ...(opts.beispiel ? { example: true } : {}),
     before: { ...before, alt: `Vorher: ${text}` },
     after: { ...after, alt: `Nachher: ${text}` },
   };
