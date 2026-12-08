@@ -77,8 +77,18 @@ Mobilmenü, Dropdown, Karussell, Regler, „Nach oben“, keine Konsolenfehler.
 
 ## Offen (benötigt Zulieferung)
 
-1. **Neues Logo** als Datei (SVG bevorzugt) – derzeit wird das bisherige Logo unverändert verwendet.
+1. ~~Neues Logo~~ – eingebaut (siehe unten). Optional später als SVG für noch schärfere Darstellung.
 2. Bestätigung der Kontaktdaten (Telefon, E-Mail, Adresse).
 3. Ob weitere Leistungen ergänzt werden sollen.
 4. Echte Fotos (Hero, Leistungen, Vorher-Nachher, Team) und Texte für „Über uns“.
 5. Rechtliche Prüfung von Impressum und Datenschutzerklärung.
+
+## Logo (Nachtrag)
+
+- Verbindliches Logo unverändert eingebunden. Original: `src/assets/img/logo-dreckweg-original.webp` (2000×667).
+- Für die Website wurde nur der leere, transparente Rand zugeschnitten und das Bild verkleinert:
+  `logo-dreckweg.avif` (28 KB) mit `logo-dreckweg.png` als Fallback, 760×192 px.
+- Höhe: 42 px (Handy), 50 px (ab 1024 px). Im dunklen Footer steht das Logo auf einer weißen Fläche,
+  statt es umzufärben. Das bisherige `logo.png` wurde entfernt.
+- Das Favicon ist noch das bisherige Symbol; ein Favicon aus dem Logo-Zeichen bräuchte eine eigene Freigabe.
+

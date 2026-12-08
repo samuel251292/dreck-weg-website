@@ -1,7 +1,7 @@
 // Seitenrahmen: <head>, Header mit Navigation, Footer, „Nach oben“-Button und Seitenhülle.
 import { esc, telHref, waHref, mailHref } from '../util.mjs';
 import { icon } from '../icons.mjs';
-import { asset } from '../assets.mjs';
+import { asset, hasAsset } from '../assets.mjs';
 
 export const servicePath = (s) => `/leistungen/${s.slug}/`;
 export const inquiryPath = (params = {}) => {
@@ -9,9 +9,12 @@ export const inquiryPath = (params = {}) => {
   return `/anfrage/${q ? `?${q}` : ''}`;
 };
 
+// Verbindliches Logo – unverändert eingebunden (AVIF, sonst PNG).
 export function logo(site, { cls = '' } = {}) {
   const l = site.site.logo;
-  return `<img class="brand__logo ${cls}" src="${esc(asset(l.src))}" width="${l.width}" height="${l.height}" alt="${esc(site.site.name)}">`;
+  const avif = l.src.replace(/\.png$/i, '.avif');
+  const source = avif !== l.src && hasAsset(avif) ? `<source type="image/avif" srcset="${esc(asset(avif))}">` : '';
+  return `<picture>${source}<img class="brand__logo ${cls}" src="${esc(asset(l.src))}" width="${l.width}" height="${l.height}" alt="${esc(site.site.name)}"></picture>`;
 }
 
 function jsonLd(site, extra = []) {
@@ -141,7 +144,7 @@ export function footer(site) {
   return `<footer class="site-footer on-dark">
   <div class="container footer__grid">
     <div class="footer__brand">
-      <a class="brand brand--light" href="/">${logo(site, { cls: 'brand__logo--light' })}<span class="visually-hidden"> – zur Startseite</span></a>
+      <a class="brand brand--plate" href="/">${logo(site)}<span class="visually-hidden"> – zur Startseite</span></a>
       <p>Ihr Partner für professionelle Reinigung in ${esc(c.serviceArea)} – für Privat und Gewerbe.</p>
       ${social}
     </div>

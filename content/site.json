@@ -21,13 +21,13 @@
     },
     "_heroImage_hinweis": "KI-generiertes Symbolbild (siehe Ordner Dreck Weg/website/public/images/PROVENANCE.md). Durch ein eigenes Foto ersetzen. symbolic dient nur als interne Markierung (kein sichtbarer Hinweis auf der Seite).",
     "logo": {
-      "src": "/assets/img/logo.png",
-      "width": 640,
-      "height": 158
+      "src": "/assets/img/logo-dreckweg.png",
+      "width": 760,
+      "height": 192
     },
     "heroText": "Gründliche Reinigung für Wohnungen, Häuser, Büros, Baustellen, Fenster und Fassaden in Wien – individuell geplant und unkompliziert angefragt.",
     "kicker": "Professionelle Reinigung für Privat und Gewerbe",
-    "_logo_hinweis": "Vorläufig altes Logo. Sobald die neue Logo-Datei (SVG oder PNG) vorliegt, unter src/assets/img/ ablegen und src/width/height hier anpassen."
+    "_logo_hinweis": "Verbindliches Logo – nicht verändern. Original: src/assets/img/logo-dreckweg-original.webp (2000×667). Für die Seite nur der leere Rand zugeschnitten und verkleinert (logo-dreckweg.png + .avif). Auf dunklem Grund auf weißer Fläche zeigen, nicht umfärben."
   },
   "contact": {
     "_hinweis": "Vorläufige Kontaktdaten – können hier jederzeit ausgetauscht werden.",

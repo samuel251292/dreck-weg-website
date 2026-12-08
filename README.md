@@ -86,7 +86,8 @@ data/                    Datenbank (nicht im Repository, nicht öffentlich ausge
 - [ ] **Impressum und Datenschutzerklärung** durch geprüfte Texte ersetzen (`src/render/pages/legal.mjs`)
 - [ ] E-Mail-Benachrichtigung bei neuen Anfragen (noch nicht umgesetzt – Anfragen nur im Betreiberbereich sichtbar)
 - [ ] Backup der Datenbank (`data/`) und Löschfristen festlegen
-- [ ] **Neues Logo** als Datei (SVG bevorzugt) einsetzen – derzeit noch das bisherige `logo.png`
+- [x] Neues Logo eingebaut (`src/assets/img/logo-dreckweg.*`, Original `logo-dreckweg-original.webp`)
+- [ ] Favicon aus dem neuen Logo-Zeichen (nach Freigabe)
 - [ ] Eigene Fotos statt Symbolbild einfügen (Platzhalter sind als „Platzhalter – Foto folgt“ markiert)
 - [ ] Texte und Team-Fotos für „Über uns“, echte Referenzen (Seite `/referenzen/` ist bis dahin `noindex`)
 - [ ] Optional: Foto-Upload im Anfrageformular
